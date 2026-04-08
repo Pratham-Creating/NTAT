@@ -5,9 +5,11 @@ INSERT INTO users (
     created_at,
     mobile_number,
     email,
-    address
+    address,
+    role,
+    password
 ) VALUES (
-    gen_random_uuid(),$1,NOW(), $2, $3, $4
+    $1,$2,NOW(), $3, $4, $5,'user',''
 )
 RETURNING *;
 
@@ -18,3 +20,9 @@ SELECT * FROM users
 WHERE mobile_number = $1
 LIMIT 1;
 
+
+
+-- name: GeneratePassword :one
+UPDATE users SET password = $1 
+WHERE mobile_number = $2
+RETURNING *;

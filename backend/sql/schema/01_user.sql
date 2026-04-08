@@ -4,7 +4,9 @@ CREATE TABLE users (
     name TEXT NOT NULL,
     created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
     mobile_number TEXT NOT NULL,
+    password TEXT NOT NULL,
     email TEXT NULL UNIQUE,
+    role TEXT NOT NULL DEFAULT 'user',
     address TEXT NOT NULL
 );
 

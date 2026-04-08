@@ -13,7 +13,7 @@ RETURNING *;
 
 -- name: CheckOTP :one
 SELECT * FROM otp
-WHERE mobile_number = $1
+WHERE email = $1
 AND otp = $2
 AND is_used = false
 AND expires_at > NOW();
@@ -22,6 +22,6 @@ AND expires_at > NOW();
 -- name: UpdateOTPUsed :exec
 UPDATE otp
 SET is_used = true
-WHERE mobile_number = $1
+WHERE email = $1
   AND otp = $2
   AND is_used = false;

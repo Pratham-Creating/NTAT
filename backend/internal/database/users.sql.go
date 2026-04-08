@@ -8,6 +8,8 @@ package database
 import (
 	"context"
 	"database/sql"
+
+	"github.com/google/uuid"
 )
 
 const createUser = `-- name: CreateUser :one
@@ -17,14 +19,17 @@ INSERT INTO users (
     created_at,
     mobile_number,
     email,
-    address
+    address,
+    role,
+    password
 ) VALUES (
-    gen_random_uuid(),$1,NOW(), $2, $3, $4
+    $1,$2,NOW(), $3, $4, $5,'user',''
 )
-RETURNING id, name, created_at, mobile_number, email, address
+RETURNING id, name, created_at, mobile_number, password, email, role, address
 `
 
 type CreateUserParams struct {
+	ID           uuid.UUID
 	Name         string
 	MobileNumber string
 	Email        sql.NullString
@@ -33,6 +38,7 @@ type CreateUserParams struct {
 
 func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (User, error) {
 	row := q.db.QueryRowContext(ctx, createUser,
+		arg.ID,
 		arg.Name,
 		arg.MobileNumber,
 		arg.Email,
@@ -44,14 +50,43 @@ func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (User, e
 		&i.Name,
 		&i.CreatedAt,
 		&i.MobileNumber,
+		&i.Password,
 		&i.Email,
+		&i.Role,
+		&i.Address,
+	)
+	return i, err
+}
+
+const generatePassword = `-- name: GeneratePassword :one
+UPDATE users SET password = $1 
+WHERE mobile_number = $2
+RETURNING id, name, created_at, mobile_number, password, email, role, address
+`
+
+type GeneratePasswordParams struct {
+	Password     string
+	MobileNumber string
+}
+
+func (q *Queries) GeneratePassword(ctx context.Context, arg GeneratePasswordParams) (User, error) {
+	row := q.db.QueryRowContext(ctx, generatePassword, arg.Password, arg.MobileNumber)
+	var i User
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.CreatedAt,
+		&i.MobileNumber,
+		&i.Password,
+		&i.Email,
+		&i.Role,
 		&i.Address,
 	)
 	return i, err
 }
 
 const getUserByMobile = `-- name: GetUserByMobile :one
-SELECT id, name, created_at, mobile_number, email, address FROM users
+SELECT id, name, created_at, mobile_number, password, email, role, address FROM users
 WHERE mobile_number = $1
 LIMIT 1
 `
@@ -64,7 +99,9 @@ func (q *Queries) GetUserByMobile(ctx context.Context, mobileNumber string) (Use
 		&i.Name,
 		&i.CreatedAt,
 		&i.MobileNumber,
+		&i.Password,
 		&i.Email,
+		&i.Role,
 		&i.Address,
 	)
 	return i, err

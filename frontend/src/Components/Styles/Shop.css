@@ -1,0 +1,196 @@
+.mainShopSection{
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    height: 108.0rem;
+}
+
+
+
+
+.shopCategories{
+    display: flex;
+    flex-direction: row;
+    margin-top: 9.9rem;
+    margin-bottom: 13rem;
+}
+
+
+
+
+
+
+
+
+/* LEFT SIDE */
+.shopCategoriesLeft{
+    display: block;
+    position: relative;
+    margin-top: 10.8rem;
+}
+
+.shopCategoriesLeftSemi{
+    display: block;
+    opacity: 1;
+}
+
+
+
+.shopCategoriesLeft span{
+    position:absolute;
+    color: white;
+    letter-spacing: 2%;
+}
+
+.shopCategoriesLeft span:nth-of-type(1){
+    top: -12rem;
+    z-index: 1;
+}
+
+.shopCategoriesLeft span:nth-of-type(2){
+    top: 38rem;
+    left: 10rem;
+    font-size: 10rem;
+    letter-spacing: 5%;
+    color: #ffffff;
+    font-weight: 600;   
+    z-index: 0;
+}
+.shopCategoriesLeft span:nth-of-type(3){
+    top: 50rem;
+    left: 10rem;
+    font-size: 2.8rem;
+    letter-spacing: 2%;
+    color: #000000;
+    font-weight: 500;   
+    z-index: 0;
+
+}
+.shopCategoriesLeft span:nth-of-type(4){
+    top: 58rem;
+    left: 18rem;
+    font-size: 2.5rem;
+    letter-spacing: 0.5rem;
+    color: #00B6DF;
+    font-weight: 400; 
+    text-decoration: underline;
+    text-decoration-color: #00B6DF;
+    z-index: 2;
+
+}
+
+
+
+
+
+
+
+/*RIGHT*/
+
+
+
+
+
+.shopCategoriesRight {
+    margin-left: 13rem;
+    margin-top: 2.5rem;
+    position:relative;
+    
+
+}
+
+.shopCategoriesRightHeading{
+    font-size: 5rem;
+    letter-spacing: 5%;
+    color: #513B3C;
+    font-weight: 700;
+}
+
+
+.shopCategoriesRightRack{
+    margin-top: 1.9rem;
+}
+
+
+.shopCategoriesRightBox div {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* horizontal center */
+    justify-content: center; /* vertical center (if needed) */
+    text-align: center;
+    top: 17.5rem;
+
+}
+
+.shopCategoriesRightBox div span{
+    position:absolute;
+    font-size: 3rem;
+    letter-spacing: 0.05rem;
+    font-weight: 500;
+    color: #3C3C3C;
+    top:1.5rem;
+    
+}
+.shopCategoriesRightBox div:hover{
+    cursor: pointer;
+}
+
+
+
+/* BOX-TAPS */
+
+.shopCategoriesRightBox div:nth-of-type(1){
+    left: 6rem;
+}
+.shopCategoriesRightBox div:nth-of-type(2){
+    left: 27rem;
+}
+.shopCategoriesRightBox div:nth-of-type(3){
+    left: 48rem;
+}
+.shopCategoriesRightBox div:nth-of-type(4){
+    left: 68rem;
+}
+
+
+
+
+
+
+
+.shopCategoriesRightText{
+    font-size: 3rem;
+    letter-spacing: 0.05rem;
+    font-weight: 300;
+    color: rgba(81, 59, 60, 1);
+    margin-top: 2.413rem;
+}
+
+.shopCategoriesRightCard{
+    display: flex;
+    flex-direction: row;
+    gap: 8rem;
+    margin-top: 5rem;
+}
+.subcategoryCard{
+    width: 26.6rem;
+    height: 35.1rem;
+    background-color: rgba(199, 226, 235, 1);
+    border-radius: 1rem;
+    
+}
+.cardImage{
+    width: 23.4rem;
+    height: 23.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cardText{
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: rgba(80, 0, 1, 1);
+    text-align: center;
+}

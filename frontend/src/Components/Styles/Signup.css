@@ -1,0 +1,125 @@
+.mainSignup {
+    position: relative;
+    width: 100%;
+    height: auto;
+}
+.wall{
+    height: 70%;
+}
+
+
+
+
+.signupPage{
+    display: flex;
+    flex-direction: row;
+}
+
+
+.signupPage{
+    position: absolute;
+    top: 20rem;
+    left: 8rem;
+    z-index: 1;   /* above SVG */
+}
+
+.signupForm{
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    
+}
+
+.formPlant {
+    position:absolute;
+    left: 3rem;
+    top: 30rem;
+    width: 20rem;   
+}
+.form{
+    position:absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    left: 27rem;
+    top: -15rem;
+    width: 69.4rem;
+}
+
+.form span:nth-of-type(1){
+    color: #513B3C;
+    font-size: 7.332rem;
+    letter-spacing: -4%;
+    font-weight: 500;
+}
+
+.form span:nth-of-type(2){
+    color: #513B3C;
+    font-size: 2.4rem;
+    font-weight: 400;
+    margin-top: 1rem;
+}
+.loginLink{
+    color: #6096BA;
+    font-size: 2.4rem;
+    font-weight: 400;
+    margin-top: 1rem;
+    text-decoration: underline;
+}
+
+
+
+
+
+
+
+
+.formField{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+input::placeholder{
+    font-size: 2.92rem;
+}
+input{
+    width: 43.24rem;
+    height: 8.27rem;
+    font-size: 2.92rem;
+    border: 0.5rem solid;
+    border-color: rgba(57, 132, 2, 1);
+    border-radius: 1rem;
+    margin-top: 3rem;
+}
+
+input[type="checkbox"]{
+    width: 3rem;
+    height: 3rem;
+    margin-right: 2rem;
+}
+#signupTerms{
+    font-size: 2.4rem;
+}
+
+.signupSubmit{
+    margin: 3rem;
+    width: 20rem;
+    font-size: 3rem;
+    padding: 1rem;
+    border-radius: 3rem;
+    background-color: rgba(255, 157, 96, 1);
+    color: white;
+}
+
+
+.formTable{
+    position:absolute;
+    width: 52.3rem;
+    left:92rem ;
+    top: 23rem;
+}

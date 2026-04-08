@@ -1,4 +1,5 @@
 version: "2"
+
 sql:
   - schema: "sql/schema"
     queries: "sql/queries"
@@ -6,3 +7,8 @@ sql:
     gen:
       go:
         out: "internal/database"
+        overrides:
+          - db_type: "pg_catalog.numeric"
+            go_type:
+              import: "github.com/shopspring/decimal"
+              type: "Decimal"

@@ -13,19 +13,19 @@ import (
 
 const checkOTP = `-- name: CheckOTP :one
 SELECT name, mobile_number, email, otp, is_used, expires_at FROM otp
-WHERE mobile_number = $1
+WHERE email = $1
 AND otp = $2
 AND is_used = false
 AND expires_at > NOW()
 `
 
 type CheckOTPParams struct {
-	MobileNumber string
-	Otp          string
+	Email sql.NullString
+	Otp   string
 }
 
 func (q *Queries) CheckOTP(ctx context.Context, arg CheckOTPParams) (Otp, error) {
-	row := q.db.QueryRowContext(ctx, checkOTP, arg.MobileNumber, arg.Otp)
+	row := q.db.QueryRowContext(ctx, checkOTP, arg.Email, arg.Otp)
 	var i Otp
 	err := row.Scan(
 		&i.Name,
@@ -83,17 +83,17 @@ func (q *Queries) SendOTP(ctx context.Context, arg SendOTPParams) (Otp, error) {
 const updateOTPUsed = `-- name: UpdateOTPUsed :exec
 UPDATE otp
 SET is_used = true
-WHERE mobile_number = $1
+WHERE email = $1
   AND otp = $2
   AND is_used = false
 `
 
 type UpdateOTPUsedParams struct {
-	MobileNumber string
-	Otp          string
+	Email sql.NullString
+	Otp   string
 }
 
 func (q *Queries) UpdateOTPUsed(ctx context.Context, arg UpdateOTPUsedParams) error {
-	_, err := q.db.ExecContext(ctx, updateOTPUsed, arg.MobileNumber, arg.Otp)
+	_, err := q.db.ExecContext(ctx, updateOTPUsed, arg.Email, arg.Otp)
 	return err
 }

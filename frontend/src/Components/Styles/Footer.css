@@ -1,0 +1,78 @@
+/* ===== FOOTER ===== */
+
+#footer {
+  background: #393939;
+  color: #A2A2A2;
+  display: flex;
+  flex-direction: column;
+  padding-top: 8rem;
+}
+
+
+/* ----- Top Footer Content ----- */
+
+.footer-data {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 10rem;
+  font-size: 2rem;
+  gap: 6rem;
+}
+
+.footer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+
+/* ----- Divider Line ----- */
+
+.footer-divider-line {
+  width: 100%;
+  margin: 6rem 0 3rem;
+}
+
+
+/* ----- Creator Section (FIXED) ----- */
+
+.footer-creator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #000;
+  color: #8A8A8A;
+  padding: 2rem 10rem;
+  font-size: 1.8rem;
+  font-weight: 500;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+
+/* Left text */
+.footer-creator span:first-child {
+  white-space: nowrap;
+}
+
+
+/* Contact row */
+.footer-contact {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+
+/* Social icons */
+.footer-creator-link-image {
+  width: 2.4rem;
+  height: 2.4rem;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.footer-creator-link-image:hover {
+  transform: scale(1.15);
+}

@@ -9,7 +9,17 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/shopspring/decimal"
 )
+
+type Category struct {
+	CID          uuid.UUID
+	CName        string
+	CDescription sql.NullString
+	CImg         sql.NullString
+	CCreatedat   time.Time
+	CUpdatedat   time.Time
+}
 
 type Otp struct {
 	Name         string
@@ -20,11 +30,36 @@ type Otp struct {
 	ExpiresAt    time.Time
 }
 
+type Product struct {
+	PID          uuid.UUID
+	ScID         uuid.UUID
+	PName        string
+	PStock       sql.NullInt32
+	PPrice       decimal.Decimal
+	PImg         string
+	PDescription string
+	InStock      bool
+	PCreatedat   time.Time
+	PUpdatedat   time.Time
+}
+
+type Subcategory struct {
+	ScID          uuid.UUID
+	CID           uuid.UUID
+	ScName        string
+	ScDescription sql.NullString
+	ScImg         sql.NullString
+	ScCreatedat   time.Time
+	ScUpdatedat   time.Time
+}
+
 type User struct {
 	ID           uuid.UUID
 	Name         string
 	CreatedAt    time.Time
 	MobileNumber string
+	Password     string
 	Email        sql.NullString
+	Role         string
 	Address      string
 }
