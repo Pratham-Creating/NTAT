@@ -22,9 +22,9 @@ func main() {
 	//Connecting to Database
 	
 	godotenv.Load()
-	dbURL := os.Getenv("DB_URL")
+	dbURL := os.Getenv("DATABASE_URL")
 	if dbURL == "" {
-		log.Fatal("DB_URL must be set")
+		log.Fatal("DATABASE_URL must be set")
 	}
 	dbConn, err := sql.Open("postgres", dbURL)
 	if err != nil {
@@ -32,6 +32,8 @@ func main() {
 	}
 	if err := dbConn.Ping(); err != nil {
 		log.Fatalf("Error connecting to database: %s", err)
+		log.Println("Database connected successfully")
+
 	}
 	queries := database.New(dbConn)
 
