@@ -45,3 +45,23 @@ img, picture, video, canvas, svg {
   display: block;
   max-width: 100%;
 }
+
+
+
+
+.mainLayout{
+    position: relative;
+}
+
+.headerWrapper{
+    /* position: fixed; or absolute */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: transparent;
+}
+
+main{
+    margin-top: 0;
+}

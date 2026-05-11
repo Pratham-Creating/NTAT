@@ -24,5 +24,5 @@ LIMIT 1;
 
 -- name: GeneratePassword :one
 UPDATE users SET password = $1 
-WHERE mobile_number = $2
+WHERE email = $2
 RETURNING *;

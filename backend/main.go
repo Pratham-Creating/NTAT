@@ -12,6 +12,8 @@ import (
 	"github.com/Pratham-Creating/NTAT/internal/database"
 	"github.com/Pratham-Creating/NTAT/handles/admin"
 	"github.com/Pratham-Creating/NTAT/handles/auth"
+	"github.com/gorilla/handlers"
+
 )
 
 func main() {
@@ -43,7 +45,9 @@ func main() {
 
 	//-------------------------------------------Handlers------------------------------------------
 
-
+	router.Methods("OPTIONS").HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	})
 
 
 	//OTP HANDLERS
@@ -67,9 +71,16 @@ func main() {
 		auth.UserLogin(w,r,queries)
 	}).Methods("POST")
 
+	router.HandleFunc("/auth/logout", func(w http.ResponseWriter, r *http.Request){
+		auth.Logout(w,r)
+	}).Methods("POST")
 
 
 
+	//User Check
+	router.Handle("/auth/me",
+		auth.JwtMiddleware(http.HandlerFunc(auth.Me)),
+	).Methods("GET")
 
 
 	//User Profile
@@ -79,9 +90,7 @@ func main() {
 
 
 
-
 	//Category Handler
-
 
 	//GetCategory List
 	router.HandleFunc("/api/category", func(w http.ResponseWriter, r *http.Request){	
@@ -116,14 +125,31 @@ func main() {
 		user.HandleProductByID(w,r,queries)
 	}).Methods("GET")
 
-	router.HandleFunc("/api/product/category/{categoryName}", func(w http.ResponseWriter, r *http.Request){
-		user.HandleProductByCategoryName(w,r,queries)
+	router.HandleFunc("/api/product/category/{categoryId}", func(w http.ResponseWriter, r *http.Request){
+		user.HandleProductByCategory(w,r,queries)
 	}).Methods("GET")
+	
+	router.HandleFunc("/api/product/subcategory/{subcategoryId}", func(w http.ResponseWriter, r *http.Request){
+		user.HandleProductBySubcategory(w,r,queries)
+	}).Methods("GET")
+
+
 	
 
 
+	//Enquiry Handler
+	router.HandleFunc("/api/enquiry/{id}",func(w http.ResponseWriter, r *http.Request){
+		user.HandleGetUserByEnquiry(w,r,queries)
+	}).Methods("GET")
 
 
+	router.HandleFunc("/api/enquiry", func(w http.ResponseWriter, r *http.Request){
+		user.HandlePostEnquiries(w,r,queries)
+	}).Methods("POST")
+
+	router.HandleFunc("/api/sendmsg/{user_id}", func(w http.ResponseWriter, r *http.Request){
+		user.SendEnquiryMessage(w,r,queries)
+	}).Methods("POST")
 
 
 
@@ -136,9 +162,9 @@ func main() {
 		admin.PostProductData(w,r,queries)
 	}))).Methods("POST")
 
-	router.HandleFunc("/admin/product/image",func(w http.ResponseWriter, r *http.Request){
+	router.Handle("/admin/product/image",auth.JwtMiddleware(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request){
 		admin.UploadImage(w,r)
-	}).Methods("POST")
+	}))).Methods("POST")
 
 
 
@@ -156,13 +182,13 @@ func main() {
 	
 
 	//Starting Server
-	srv := &http.Server{
-		Addr:    port,
-		Handler: router,
-	}
+	cors := handlers.CORS(
+		handlers.AllowedOrigins([]string{"http://localhost:4173"}),
+		handlers.AllowedMethods([]string{"GET", "POST", "OPTIONS"}),
+		handlers.AllowedHeaders([]string{"Content-Type"}),
+		handlers.AllowCredentials(),
+	)
 
-	router.Use(mux.CORSMethodMiddleware(router))
-	if err := srv.ListenAndServe(); err != nil {
-		log.Fatal(err)
-	}
+	log.Fatal(http.ListenAndServe(":8080", cors(router)))
+
 }

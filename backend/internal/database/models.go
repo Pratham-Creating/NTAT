@@ -21,6 +21,14 @@ type Category struct {
 	CUpdatedat   time.Time
 }
 
+type Enquiry struct {
+	EID       uuid.UUID
+	ID        uuid.UUID
+	PID       uuid.UUID
+	CreatedAt sql.NullTime
+	Quant     int32
+}
+
 type Otp struct {
 	Name         string
 	MobileNumber string
@@ -34,7 +42,7 @@ type Product struct {
 	PID          uuid.UUID
 	ScID         uuid.UUID
 	PName        string
-	PStock       sql.NullInt32
+	PStock       int32
 	PPrice       decimal.Decimal
 	PImg         string
 	PDescription string

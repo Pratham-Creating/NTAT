@@ -1,125 +1,98 @@
-.mainSignup {
-    position: relative;
-    width: 100%;
-    height: auto;
-}
-.wall{
-    height: 70%;
-}
-
-
-
-
-.signupPage{
-    display: flex;
-    flex-direction: row;
-}
-
-
-.signupPage{
-    position: absolute;
-    top: 20rem;
-    left: 8rem;
-    z-index: 1;   /* above SVG */
-}
-
-.signupForm{
-    position: relative;
-    display: flex;
-    flex-direction: row;
-    
-}
-
-.formPlant {
-    position:absolute;
-    left: 3rem;
-    top: 30rem;
-    width: 20rem;   
-}
-.form{
-    position:absolute;
+.mainSignup{
+    height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    left: 27rem;
-    top: -15rem;
-    width: 69.4rem;
+    background: radial-gradient(27.7% 46.48% at 50% 52.31%, #223455 0%, #151D2B 100%);
+
+
+}
+
+.signupLogo{
+    
+    margin-bottom: 4rem;
+}
+
+
+.signupForm{
+    height: 54.6rem;
+    width: 53.9rem;
+}
+
+.form{
+    display: flex;
+    flex-direction: column;
+    flex-direction: column;
+    align-items: center;
+    background-color: #F6F6F6;
+    border-radius: 3.6rem;
+
+
 }
 
 .form span:nth-of-type(1){
-    color: #513B3C;
-    font-size: 7.332rem;
-    letter-spacing: -4%;
-    font-weight: 500;
-}
-
-.form span:nth-of-type(2){
-    color: #513B3C;
-    font-size: 2.4rem;
-    font-weight: 400;
-    margin-top: 1rem;
-}
-.loginLink{
-    color: #6096BA;
-    font-size: 2.4rem;
-    font-weight: 400;
-    margin-top: 1rem;
-    text-decoration: underline;
-}
-
-
-
-
-
-
-
-
-.formField{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-
-
-input::placeholder{
-    font-size: 2.92rem;
-}
-input{
-    width: 43.24rem;
-    height: 8.27rem;
-    font-size: 2.92rem;
-    border: 0.5rem solid;
-    border-color: rgba(57, 132, 2, 1);
-    border-radius: 1rem;
+    font-size: 4.2rem;
+    text-align: center;
+    letter-spacing: 0rem;
+    font-weight: 300;
     margin-top: 3rem;
 }
 
-input[type="checkbox"]{
-    width: 3rem;
-    height: 3rem;
-    margin-right: 2rem;
+.formField{
+    margin-top: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    
 }
-#signupTerms{
-    font-size: 2.4rem;
+
+.formField input{
+    background-color: rgba(217, 217, 217, 1);
+    border-color: transparent;
+    border-radius: 1rem;
+    height: 5.6rem;
+    width: 46.1rem;
+
+    color: rgba(81, 59, 60, 1);
+    padding-left: 1rem;
+    font-size: 2rem;
+    font-weight: 500;
+
+}
+
+.formField input::placeholder{
+    color: #969696;
+    font-size: 2rem;
+
+}
+
+.formField label{
+    font-size: 2.2rem;
+    font-weight: 500;   
+    margin-top: 3.2rem;
+    margin-bottom: 1rem;
 }
 
 .signupSubmit{
-    margin: 3rem;
-    width: 20rem;
-    font-size: 3rem;
-    padding: 1rem;
-    border-radius: 3rem;
-    background-color: rgba(255, 157, 96, 1);
-    color: white;
+    font-size: 2.2rem;
+    font-weight: 500;
+    height: 4.3rem;
+    width: 17.6rem;
+    background-color:rgba(255, 157, 96, 0.65) ;
+    border-radius: 15rem ;
+    margin: 2rem;
 }
 
+.changeLink{
+    color: white;
+    font-size: 2.2rem;
+    margin-top: 1rem;
+    text-align: center;
+    letter-spacing: 0rem;
+    font-weight: 500;
+}
 
-.formTable{
-    position:absolute;
-    width: 52.3rem;
-    left:92rem ;
-    top: 23rem;
+.loginLink{
+    color: #00B3FF;
 }

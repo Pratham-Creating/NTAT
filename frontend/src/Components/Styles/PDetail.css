@@ -1,0 +1,114 @@
+.productDetail{
+    display: flex;
+    flex-direction: row;
+    margin-top: 7rem;
+}
+
+.productImage{
+    height: 74rem;
+    width: 88.5rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-left: 10rem;
+    background-color: rgba(240, 240, 240, 1);
+}
+
+
+.PImage{
+    width: 75.2rem ;
+    height: 67rem;
+}
+
+.arrowRight, .arrowLeft{
+    font-size: 2rem;
+}
+.productText{
+    width: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 5rem;
+
+}
+
+.productText hr {
+  width: 80%;
+  height: 0.1rem;
+  background-color: #000;
+  border: none;
+  margin: 6rem 0rem;
+}
+
+.productTitle{
+    font-size: 6rem;
+    font-weight: 200;
+
+}
+
+
+
+.productDescription{
+    margin-top: 4rem;
+    font-size: 3rem;
+    color: rgba(88, 88, 88, 1);
+    font-weight: 400;
+
+    line-height: 6rem;
+
+}
+
+
+.productQuantity{
+    font-size: 3rem;
+    font-weight: 400;
+    margin-top: 2rem;
+}
+.productQuantity select{
+    width: 9rem;
+    height: 3rem;
+    border: 0rem;
+    margin-left: 4rem;
+    background-color: rgb(214, 214, 214) ;
+    border-radius: 0.5rem;
+    font-size: 2rem;
+    text-align: center;
+}
+
+.productButton{
+    margin-top: 6rem;
+    height: 7.4rem;
+    width: 78.3rem;
+    display: flex;
+    flex-direction: row;
+
+    justify-content: space-between;
+    
+}
+
+.productButton div button{
+    height: 7.4rem;
+    width: 31.1rem;
+    background-color: #B9D7FF;
+    color: #513B3C;
+    font-size: 3.5rem;
+    border-radius: 0.5rem;
+}
+
+
+
+.productButton div span{
+    display: flex;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: #000000;
+    margin-top: 0.5rem;
+}
+
+#whatsappLogo{
+    color: green;
+    display: inline;
+    font-size: 2.5rem;
+    margin-left: 0.5rem;
+}

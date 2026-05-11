@@ -35,7 +35,7 @@ RETURNING p_id, sc_id, p_name, p_stock, p_price, p_img, p_description, in_stock,
 type AddNewProductParams struct {
 	ScID         uuid.UUID
 	PName        string
-	PStock       sql.NullInt32
+	PStock       int32
 	PPrice       decimal.Decimal
 	PImg         string
 	PDescription string
@@ -82,7 +82,7 @@ type GetAllProductRow struct {
 	PID          uuid.UUID
 	ScID         uuid.UUID
 	PName        string
-	PStock       sql.NullInt32
+	PStock       int32
 	PPrice       decimal.Decimal
 	PImg         string
 	PDescription string
@@ -134,17 +134,17 @@ func (q *Queries) GetAllProduct(ctx context.Context) ([]GetAllProductRow, error)
 }
 
 const getProductByCategory = `-- name: GetProductByCategory :many
-SELECT product.p_id, product.sc_id, product.p_name, product.p_stock, product.p_price, product.p_img, product.p_description, product.in_stock, product.p_createdat, product.p_updatedat,c.c_name, sc.sc_name FROM product
+SELECT product.p_id, product.sc_id, product.p_name, product.p_stock, product.p_price, product.p_img, product.p_description, product.in_stock, product.p_createdat, product.p_updatedat,c.c_name, sc.sc_name ,sc.sc_img FROM product
 JOIN subcategory sc ON product.sc_id = sc.sc_id
 JOIN category c ON sc.c_id = c.c_id
-WHERE c.c_name = $1
+WHERE c.c_id = $1
 `
 
 type GetProductByCategoryRow struct {
 	PID          uuid.UUID
 	ScID         uuid.UUID
 	PName        string
-	PStock       sql.NullInt32
+	PStock       int32
 	PPrice       decimal.Decimal
 	PImg         string
 	PDescription string
@@ -153,10 +153,11 @@ type GetProductByCategoryRow struct {
 	PUpdatedat   time.Time
 	CName        string
 	ScName       string
+	ScImg        sql.NullString
 }
 
-func (q *Queries) GetProductByCategory(ctx context.Context, cName string) ([]GetProductByCategoryRow, error) {
-	rows, err := q.db.QueryContext(ctx, getProductByCategory, cName)
+func (q *Queries) GetProductByCategory(ctx context.Context, cID uuid.UUID) ([]GetProductByCategoryRow, error) {
+	rows, err := q.db.QueryContext(ctx, getProductByCategory, cID)
 	if err != nil {
 		return nil, err
 	}
@@ -177,6 +178,7 @@ func (q *Queries) GetProductByCategory(ctx context.Context, cName string) ([]Get
 			&i.PUpdatedat,
 			&i.CName,
 			&i.ScName,
+			&i.ScImg,
 		); err != nil {
 			return nil, err
 		}
@@ -202,7 +204,7 @@ type GetProductByIdRow struct {
 	PID          uuid.UUID
 	ScID         uuid.UUID
 	PName        string
-	PStock       sql.NullInt32
+	PStock       int32
 	PPrice       decimal.Decimal
 	PImg         string
 	PDescription string
@@ -234,17 +236,17 @@ func (q *Queries) GetProductById(ctx context.Context, pID uuid.UUID) (GetProduct
 }
 
 const getProductBySubCategory = `-- name: GetProductBySubCategory :many
-SELECT product.p_id, product.sc_id, product.p_name, product.p_stock, product.p_price, product.p_img, product.p_description, product.in_stock, product.p_createdat, product.p_updatedat,c.c_name,sc.sc_name FROM product
+SELECT product.p_id, product.sc_id, product.p_name, product.p_stock, product.p_price, product.p_img, product.p_description, product.in_stock, product.p_createdat, product.p_updatedat,c.c_name,sc.sc_name,sc.sc_img FROM product
 JOIN subcategory sc ON product.sc_id = sc.sc_id
 JOIN category c ON sc.c_id = c.c_id
-WHERE sc.sc_name = $1
+WHERE sc.sc_id = $1
 `
 
 type GetProductBySubCategoryRow struct {
 	PID          uuid.UUID
 	ScID         uuid.UUID
 	PName        string
-	PStock       sql.NullInt32
+	PStock       int32
 	PPrice       decimal.Decimal
 	PImg         string
 	PDescription string
@@ -253,10 +255,11 @@ type GetProductBySubCategoryRow struct {
 	PUpdatedat   time.Time
 	CName        string
 	ScName       string
+	ScImg        sql.NullString
 }
 
-func (q *Queries) GetProductBySubCategory(ctx context.Context, scName string) ([]GetProductBySubCategoryRow, error) {
-	rows, err := q.db.QueryContext(ctx, getProductBySubCategory, scName)
+func (q *Queries) GetProductBySubCategory(ctx context.Context, scID uuid.UUID) ([]GetProductBySubCategoryRow, error) {
+	rows, err := q.db.QueryContext(ctx, getProductBySubCategory, scID)
 	if err != nil {
 		return nil, err
 	}
@@ -277,6 +280,7 @@ func (q *Queries) GetProductBySubCategory(ctx context.Context, scName string) ([
 			&i.PUpdatedat,
 			&i.CName,
 			&i.ScName,
+			&i.ScImg,
 		); err != nil {
 			return nil, err
 		}

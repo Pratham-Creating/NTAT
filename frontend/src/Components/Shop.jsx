@@ -9,7 +9,7 @@ import BoxSVG4 from "../SVGComp/BoxSVG4"
 
 import {Link} from "react-router-dom";
 import gsap from "gsap"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 
 export default function Shop(){
 
@@ -23,11 +23,10 @@ export default function Shop(){
     useEffect(() =>{
         if (!categoryID) return
 
-        fetch(`/api/subcategory?category_id=${categoryID}`)
+        fetch(`${import.meta.env.VITE_API_URL}/api/subcategory?category_id=${categoryID}`)
             .then(r => r.json())
             .then(data => setSubcategory(data))
     },[categoryID])
-
 
 
 
@@ -40,7 +39,7 @@ export default function Shop(){
                     <span className=""><img src={subcategory[0].CImg.String} alt="img"/></span>
                     <span>{subcategory[0].CName.toUpperCase()}</span>
                     <span>{subcategory[0].CDescription.String}</span>
-                    <span><Link to = {`/product/${subcategory[0].CName}`}>View All {subcategory[0].CName} →</Link></span>
+                    <span><Link to = {`/product/${subcategory[0].CID}`}>View All {subcategory[0].CName} →</Link></span>
                 </div>)}       
             </div>
 
@@ -81,7 +80,7 @@ export default function Shop(){
                 <div className="shopCategoriesRightCard">
                     {
                         subcategory.map(item =>(
-                            <Link to={`/product/${item.CName}/${item.ScName}`}>
+                            <Link to={`/product/${item.CID}/${item.ScID}`}>
                                 <div className="subcategoryCard" key = {item.ScID}>
                                     <div className="cardImage">
                                         <img src={item.ScImg.String} alt={item.ScName} />

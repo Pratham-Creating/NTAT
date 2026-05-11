@@ -60,17 +60,17 @@ func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (User, e
 
 const generatePassword = `-- name: GeneratePassword :one
 UPDATE users SET password = $1 
-WHERE mobile_number = $2
+WHERE email = $2
 RETURNING id, name, created_at, mobile_number, password, email, role, address
 `
 
 type GeneratePasswordParams struct {
-	Password     string
-	MobileNumber string
+	Password string
+	Email    sql.NullString
 }
 
 func (q *Queries) GeneratePassword(ctx context.Context, arg GeneratePasswordParams) (User, error) {
-	row := q.db.QueryRowContext(ctx, generatePassword, arg.Password, arg.MobileNumber)
+	row := q.db.QueryRowContext(ctx, generatePassword, arg.Password, arg.Email)
 	var i User
 	err := row.Scan(
 		&i.ID,

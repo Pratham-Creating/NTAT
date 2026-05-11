@@ -3,6 +3,7 @@
     height: 7.6rem;
     display: flex;
     flex-direction: column;
+    background-color: transparent;
 }
 
 #headerContainer{
@@ -10,15 +11,20 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-
     margin-top: 1.5rem;
 }
-
 #headerMenu{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+
+
+#headerMenuLinks{
     display: flex;
     flex-direction: row;
     gap: 10rem;
-    color: rgba(81, 59, 60, 1);
     font-size: 2rem;
     font-weight: 500;
 }
@@ -36,10 +42,28 @@
 #headerButton{
    
     display: flex;
+    flex-direction: row;
     align-items: center;
     gap: 2rem;
-    width: 10rem;
+    width: auto;
     margin-right: 4.6rem;
     margin-bottom: 1rem;
     
+    
+}
+.utilButton{
+    background-color: transparent;
+
+}
+
+
+
+
+#adminButton{
+    background-color: #000000;
+    padding: 1rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: red;
+    border-radius: 10rem;
 }

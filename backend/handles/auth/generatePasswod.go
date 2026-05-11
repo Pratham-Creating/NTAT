@@ -6,12 +6,11 @@ import(
 	"github.com/Pratham-Creating/NTAT/handles"
 	"encoding/json"
 	"golang.org/x/crypto/bcrypt"
-
-
+	"database/sql"
 )
 
 type NewPassword struct{
-	MobileNumber string `json:"mobile_number"`
+	Email string `json:"email"`
 	Password string 	`json:"password"`
 
 
@@ -36,7 +35,10 @@ func GeneratePassword(w http.ResponseWriter, r *http.Request, q *database.Querie
 
 	_, err = q.GeneratePassword(ctx,database.GeneratePasswordParams{
 		Password : string(hashed),
-		MobileNumber : newpass.MobileNumber,
+		Email : sql.NullString{
+			String : newpass.Email,
+			Valid: newpass.Email != "",
+		},
 	})
 	if err != nil{
 		handles.SendError(w,"application/json","Error Creating User")

@@ -1,0 +1,112 @@
+#adminPage{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1rem;
+
+}
+
+
+#productButton{
+    height: 5rem;
+    width: 28rem;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: rgb(255, 234, 201);
+    background-color: rgb(75, 2, 2);
+    border-radius: 3rem;
+    margin: 2rem;
+}
+
+#crossButton{
+    position: absolute;
+    bottom: 10.2rem;
+    right: 0.1rem;
+    cursor: pointer;
+    color:red;
+    background-color: white;
+    font-weight: "600";
+}
+
+
+#adminProductForm{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+
+#adminProductForm div{
+    display: flex;
+    flex-direction: column;
+    margin: 2rem;
+}
+
+
+#adminProductForm div label{
+    font-size: 2rem;
+    font-weight: 400;
+    stroke:black;
+    margin-bottom: 0.5rem;
+    color: rgb(6, 1, 53);
+}
+
+#adminProductForm div input, select{
+    width: 20rem;
+    height: 4rem;
+    border: none;
+    border-radius: 1rem;
+    background-color: rgb(231, 244, 255);
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding-left: 1rem;
+}
+
+
+#addButton{
+    width: 25rem;
+    height: 4rem;
+    font-size: 3rem;
+    font-weight: 600;
+    background-color:black ;
+    color: rgb(231, 244, 255);
+    border-radius: 3rem;
+    margin-bottom: 2rem;
+
+}
+
+
+
+
+
+
+
+
+
+
+/* Table Styling */
+
+
+#adminProductList table{
+    width: 100%;
+    font-size: 2rem;
+    border-spacing: 3rem;
+    border-collapse: collapse;
+}
+
+#adminProductList table thead tr th,td{
+    border: 1px solid black;
+    padding: 1rem;
+}
+
+#productTableBody button{
+    margin: 1rem;
+    font-size: 2.2rem;
+    border-radius: 1rem;
+    width: 9rem;
+    height: 3rem;
+    background-color: rgb(0, 0, 0);
+    color: rgb(175, 243, 255);
+}
+

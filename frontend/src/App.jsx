@@ -6,20 +6,62 @@ import Signup from "./Components/Signup";
 import Login from "./Components/Login";
 import LoginLayout from "./Layouts/LoginLayout"
 import "./Components/Styles/index.css";
+import {useState, useEffect} from "react";
+import PDetail from "./Components/PDetail";
+import Profile from "./Components/Profile";
+import Admin from "./Components/Admin";
+import Home from "./Components/HomePage/Home";
+import ContactUs from "./Components/ContactUs";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/all";
+
+gsap.registerPlugin(ScrollTrigger);
+
 
 
 export default function App(){
+
+
+
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+      fetch(`${import.meta.env.VITE_API_URL}/auth/me`, {
+          credentials: "include"
+      })
+      .then(res => {
+          if (!res.ok) throw new Error();
+          return res.json();
+      })
+      .then(data => {
+          setUser(data);
+      })
+      .catch(() => {
+          setUser(null);
+      });
+
+  }, [location]);
+
+
+
+
+
   return(
     <BrowserRouter>
       <Routes>
 
-        <Route path="/" element={<MainLayout />}>
-          <Route index element={<Shop />}/>
+        <Route path="/" element={<MainLayout user = {user} />}>
+          <Route index element={<Home />}/>
+          <Route path = "home" element={<Home/>}/>
           <Route path = "shop" element={<Shop/>}/>
-          <Route path = "home"/>
           <Route path = "product" element = {<Product/>}/>
-          <Route path = "product/:categoryName" element={<Product/>}/>
-          <Route path = "product/:categoryName/:subcategoryName" element={<Product/>} />
+          <Route path = "product/:categoryId" element={<Product/>}/>
+          <Route path = "product/:categoryId/:subcategoryId" element={<Product/>} />
+          <Route path = "product/id/:productId" element={<PDetail user={user}/>} />
+          <Route path = "profile" element={<Profile/>} />
+          <Route path = "edit" element={<Admin/>} />
+          <Route path = "contactus" element = {<ContactUs/>} />
+
         </Route>
 
         <Route path = "/" element={<LoginLayout/>}>

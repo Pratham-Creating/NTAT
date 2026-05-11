@@ -52,9 +52,17 @@ func UserLogin(w http.ResponseWriter, r *http.Request, q *database.Queries){
 		return
 	}
 
+	http.SetCookie(w, &http.Cookie{
+		Name:     "token",
+		Value:    token,
+		Path:     "/",
+		HttpOnly: true,
+		Secure:   false,  //have to change it to true for production. 
+		SameSite: http.SameSiteLaxMode,
+	})
+
 	json.NewEncoder(w).Encode(map[string]string{
 		"message" : "Login Successfull",
-		"token" : token,
 	})
 
 }
