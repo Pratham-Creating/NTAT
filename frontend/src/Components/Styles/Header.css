@@ -3,7 +3,7 @@
     height: 7.6rem;
     display: flex;
     flex-direction: column;
-    background-color: transparent;
+    background: linear-gradient(118deg, rgba(19, 5, 29, 0.19) 9.72%, rgba(70, 18, 18, 0.19) 58.96%), linear-gradient(257deg, #000 5.08%, #000A18 60.92%, #001530 97.93%);
 }
 
 #headerContainer{
@@ -17,6 +17,11 @@
     display: flex;
     flex-direction: column;
     position: relative;
+    color: white;
+}
+
+#headerMenuIndicator{
+    width: auto;
 }
 
 

@@ -1,0 +1,76 @@
+@media (max-width: 768px){
+    .header{
+        width: auto;
+        height: 4.6rem;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(118deg, rgba(19, 5, 29, 0.19) 9.72%, rgba(70, 18, 18, 0.19) 58.96%), linear-gradient(257deg, #000 5.08%, #000A18 60.92%, #001530 97.93%);
+    }
+
+    #headerContainer{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 3rem;
+        margin-top: 0rem;
+    }
+    #headerMenu{
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        color: white;
+    }
+
+
+
+    #headerMenuLinks{
+        display: flex;
+        flex-direction: row;
+        gap: 2rem;
+        font-size: 1.2rem;
+        font-weight: 500;
+    }
+    #headerLogo{
+        width: 6rem;
+        margin-left: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    #headerLine{
+        margin-top: auto;
+    }
+
+    #headerButton{
+    
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5rem;
+        width: 5rem;
+        margin-right: 4.6rem;
+        margin-bottom: 1rem;
+        
+        
+    }
+    .utilButton{
+        background-color: transparent;
+
+    }
+
+
+
+
+    #adminButton{
+        background-color: #000000;
+        padding: 1rem;
+        font-size: 2rem;
+        font-weight: 700;
+        color: red;
+        border-radius: 10rem;
+    }
+
+
+    #headerMenuIndicator svg line{
+        stroke-width: 2;
+    }
+}

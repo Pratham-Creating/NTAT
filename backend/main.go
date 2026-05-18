@@ -136,6 +136,8 @@ func main() {
 	}).Methods("GET")
 
 
+
+
 	
 
 
@@ -168,11 +170,13 @@ func main() {
 		admin.UploadImage(w,r)
 	}))).Methods("POST")
 
+	router.Handle("/admin/product/delete/{id}",auth.JwtMiddleware(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request){
+		admin.DeleteData(w,r,queries)
+	}))).Methods("DELETE")
 
-
-
-
-
+	router.Handle("/admin/product/edit/{id}",auth.JwtMiddleware(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request){
+		admin.EditData(w,r,queries)
+	}))).Methods("PUT")
 
 
 
@@ -185,8 +189,8 @@ func main() {
 
 	//Starting Server
 	cors := handlers.CORS(
-		handlers.AllowedOrigins([]string{"http://localhost:4173"}),
-		handlers.AllowedMethods([]string{"GET", "POST", "OPTIONS"}),
+		handlers.AllowedOrigins([]string{"http://localhost:5173"}),
+		handlers.AllowedMethods([]string{"GET","DELETE","PUT", "POST", "OPTIONS"}),
 		handlers.AllowedHeaders([]string{"Content-Type"}),
 		handlers.AllowCredentials(),
 	)

@@ -5,7 +5,9 @@
   color: #A2A2A2;
   display: flex;
   flex-direction: column;
+  height: 45rem;
   padding-top: 8rem;
+  overflow: hidden;
 }
 
 

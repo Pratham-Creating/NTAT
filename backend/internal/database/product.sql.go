@@ -22,14 +22,15 @@ INSERT INTO product (
     p_stock,
     p_price,
     p_img,
+    p_condition,
     p_description,
     in_stock,
     p_createdAt,
     p_updatedAt
 ) VALUES (
-    gen_random_uuid(),$1,$2,$3,$4,$5,$6,true,NOW(),NOW()
+    gen_random_uuid(),$1,$2,$3,$4,$5,$6,$7,true,NOW(),NOW()
 )
-RETURNING p_id, sc_id, p_name, p_stock, p_price, p_img, p_description, in_stock, p_createdat, p_updatedat
+RETURNING p_id, sc_id, p_name, p_stock, p_price, p_img, p_description, in_stock, p_createdat, p_updatedat, p_condition
 `
 
 type AddNewProductParams struct {
@@ -38,6 +39,7 @@ type AddNewProductParams struct {
 	PStock       int32
 	PPrice       decimal.Decimal
 	PImg         string
+	PCondition   sql.NullString
 	PDescription string
 }
 
@@ -48,6 +50,7 @@ func (q *Queries) AddNewProduct(ctx context.Context, arg AddNewProductParams) (P
 		arg.PStock,
 		arg.PPrice,
 		arg.PImg,
+		arg.PCondition,
 		arg.PDescription,
 	)
 	var i Product
@@ -62,13 +65,92 @@ func (q *Queries) AddNewProduct(ctx context.Context, arg AddNewProductParams) (P
 		&i.InStock,
 		&i.PCreatedat,
 		&i.PUpdatedat,
+		&i.PCondition,
+	)
+	return i, err
+}
+
+const deleteProuduct = `-- name: DeleteProuduct :one
+DELETE FROM product WHERE p_id = $1
+RETURNING p_id, sc_id, p_name, p_stock, p_price, p_img, p_description, in_stock, p_createdat, p_updatedat, p_condition
+`
+
+func (q *Queries) DeleteProuduct(ctx context.Context, pID uuid.UUID) (Product, error) {
+	row := q.db.QueryRowContext(ctx, deleteProuduct, pID)
+	var i Product
+	err := row.Scan(
+		&i.PID,
+		&i.ScID,
+		&i.PName,
+		&i.PStock,
+		&i.PPrice,
+		&i.PImg,
+		&i.PDescription,
+		&i.InStock,
+		&i.PCreatedat,
+		&i.PUpdatedat,
+		&i.PCondition,
+	)
+	return i, err
+}
+
+const editProduct = `-- name: EditProduct :one
+UPDATE product
+SET
+    sc_id = $2,
+    p_name = $3,
+    p_stock = $4,
+    p_price = $5,
+    p_img = $6,
+    p_description = $7,
+    p_condition = $8,
+    p_updatedAt = NOW()
+WHERE p_id = $1
+RETURNING p_id, sc_id, p_name, p_stock, p_price, p_img, p_description, in_stock, p_createdat, p_updatedat, p_condition
+`
+
+type EditProductParams struct {
+	PID          uuid.UUID
+	ScID         uuid.UUID
+	PName        string
+	PStock       int32
+	PPrice       decimal.Decimal
+	PImg         string
+	PDescription string
+	PCondition   sql.NullString
+}
+
+func (q *Queries) EditProduct(ctx context.Context, arg EditProductParams) (Product, error) {
+	row := q.db.QueryRowContext(ctx, editProduct,
+		arg.PID,
+		arg.ScID,
+		arg.PName,
+		arg.PStock,
+		arg.PPrice,
+		arg.PImg,
+		arg.PDescription,
+		arg.PCondition,
+	)
+	var i Product
+	err := row.Scan(
+		&i.PID,
+		&i.ScID,
+		&i.PName,
+		&i.PStock,
+		&i.PPrice,
+		&i.PImg,
+		&i.PDescription,
+		&i.InStock,
+		&i.PCreatedat,
+		&i.PUpdatedat,
+		&i.PCondition,
 	)
 	return i, err
 }
 
 const getAllProduct = `-- name: GetAllProduct :many
 SELECT
-    product.p_id, product.sc_id, product.p_name, product.p_stock, product.p_price, product.p_img, product.p_description, product.in_stock, product.p_createdat, product.p_updatedat,
+    product.p_id, product.sc_id, product.p_name, product.p_stock, product.p_price, product.p_img, product.p_description, product.in_stock, product.p_createdat, product.p_updatedat, product.p_condition,
     sc.sc_id,
     sc.sc_name,
     c.c_id,
@@ -89,6 +171,7 @@ type GetAllProductRow struct {
 	InStock      bool
 	PCreatedat   time.Time
 	PUpdatedat   time.Time
+	PCondition   sql.NullString
 	ScID_2       uuid.UUID
 	ScName       string
 	CID          uuid.UUID
@@ -115,6 +198,7 @@ func (q *Queries) GetAllProduct(ctx context.Context) ([]GetAllProductRow, error)
 			&i.InStock,
 			&i.PCreatedat,
 			&i.PUpdatedat,
+			&i.PCondition,
 			&i.ScID_2,
 			&i.ScName,
 			&i.CID,
@@ -134,7 +218,7 @@ func (q *Queries) GetAllProduct(ctx context.Context) ([]GetAllProductRow, error)
 }
 
 const getProductByCategory = `-- name: GetProductByCategory :many
-SELECT product.p_id, product.sc_id, product.p_name, product.p_stock, product.p_price, product.p_img, product.p_description, product.in_stock, product.p_createdat, product.p_updatedat,c.c_name, sc.sc_name ,sc.sc_img FROM product
+SELECT product.p_id, product.sc_id, product.p_name, product.p_stock, product.p_price, product.p_img, product.p_description, product.in_stock, product.p_createdat, product.p_updatedat, product.p_condition,c.c_name, sc.sc_name ,sc.sc_img, sc.sc_banner FROM product
 JOIN subcategory sc ON product.sc_id = sc.sc_id
 JOIN category c ON sc.c_id = c.c_id
 WHERE c.c_id = $1
@@ -151,9 +235,11 @@ type GetProductByCategoryRow struct {
 	InStock      bool
 	PCreatedat   time.Time
 	PUpdatedat   time.Time
+	PCondition   sql.NullString
 	CName        string
 	ScName       string
 	ScImg        sql.NullString
+	ScBanner     sql.NullString
 }
 
 func (q *Queries) GetProductByCategory(ctx context.Context, cID uuid.UUID) ([]GetProductByCategoryRow, error) {
@@ -176,9 +262,11 @@ func (q *Queries) GetProductByCategory(ctx context.Context, cID uuid.UUID) ([]Ge
 			&i.InStock,
 			&i.PCreatedat,
 			&i.PUpdatedat,
+			&i.PCondition,
 			&i.CName,
 			&i.ScName,
 			&i.ScImg,
+			&i.ScBanner,
 		); err != nil {
 			return nil, err
 		}
@@ -194,7 +282,7 @@ func (q *Queries) GetProductByCategory(ctx context.Context, cID uuid.UUID) ([]Ge
 }
 
 const getProductById = `-- name: GetProductById :one
-SELECT product.p_id, product.sc_id, product.p_name, product.p_stock, product.p_price, product.p_img, product.p_description, product.in_stock, product.p_createdat, product.p_updatedat,c.c_name,sc.sc_name FROM product
+SELECT product.p_id, product.sc_id, product.p_name, product.p_stock, product.p_price, product.p_img, product.p_description, product.in_stock, product.p_createdat, product.p_updatedat, product.p_condition,c.c_name,sc.sc_name FROM product
 JOIN subcategory sc ON product.sc_id = sc.sc_id
 JOIN category c ON sc.c_id = c.c_id
 WHERE product.p_id = $1
@@ -211,6 +299,7 @@ type GetProductByIdRow struct {
 	InStock      bool
 	PCreatedat   time.Time
 	PUpdatedat   time.Time
+	PCondition   sql.NullString
 	CName        string
 	ScName       string
 }
@@ -229,6 +318,7 @@ func (q *Queries) GetProductById(ctx context.Context, pID uuid.UUID) (GetProduct
 		&i.InStock,
 		&i.PCreatedat,
 		&i.PUpdatedat,
+		&i.PCondition,
 		&i.CName,
 		&i.ScName,
 	)
@@ -236,7 +326,7 @@ func (q *Queries) GetProductById(ctx context.Context, pID uuid.UUID) (GetProduct
 }
 
 const getProductBySubCategory = `-- name: GetProductBySubCategory :many
-SELECT product.p_id, product.sc_id, product.p_name, product.p_stock, product.p_price, product.p_img, product.p_description, product.in_stock, product.p_createdat, product.p_updatedat,c.c_name,sc.sc_name,sc.sc_img FROM product
+SELECT product.p_id, product.sc_id, product.p_name, product.p_stock, product.p_price, product.p_img, product.p_description, product.in_stock, product.p_createdat, product.p_updatedat, product.p_condition,c.c_name,sc.sc_name,sc.sc_img , sc.sc_banner FROM product
 JOIN subcategory sc ON product.sc_id = sc.sc_id
 JOIN category c ON sc.c_id = c.c_id
 WHERE sc.sc_id = $1
@@ -253,9 +343,11 @@ type GetProductBySubCategoryRow struct {
 	InStock      bool
 	PCreatedat   time.Time
 	PUpdatedat   time.Time
+	PCondition   sql.NullString
 	CName        string
 	ScName       string
 	ScImg        sql.NullString
+	ScBanner     sql.NullString
 }
 
 func (q *Queries) GetProductBySubCategory(ctx context.Context, scID uuid.UUID) ([]GetProductBySubCategoryRow, error) {
@@ -278,9 +370,11 @@ func (q *Queries) GetProductBySubCategory(ctx context.Context, scID uuid.UUID) (
 			&i.InStock,
 			&i.PCreatedat,
 			&i.PUpdatedat,
+			&i.PCondition,
 			&i.CName,
 			&i.ScName,
 			&i.ScImg,
+			&i.ScBanner,
 		); err != nil {
 			return nil, err
 		}

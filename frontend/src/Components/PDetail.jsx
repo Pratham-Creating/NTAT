@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom"
 import "./Styles/PDetail.css"
+import toast from "react-hot-toast";
+
 
 
 export default function PDetail(props){
@@ -37,6 +39,7 @@ export default function PDetail(props){
             headers : {
                 "Content-Type" : "application/json"
             },
+            credentials: "include",
             body : JSON.stringify({
                 id: props.user.user_id,
                 p_id: productId,
@@ -51,6 +54,14 @@ export default function PDetail(props){
                     "Content-Type": "application/json"
                 }
             })
+
+            toast.success("Enquiry Received (Please Check your WhatsApp)",{
+                style: {
+                    width: '30rem',
+                    height: '15rem',
+                    fontSize: '1.8rem',
+                }
+            });
         }
 
 
@@ -67,11 +78,9 @@ export default function PDetail(props){
             {productDetail && (
                 <section className="productDetail">
                     <div className="productImage">
-                        <span className="arrowLeft"><i className="fa-solid fa-chevron-left"></i></span>
                         <div className="PImage">
                             <img src={productDetail.PImg} alt={productDetail.PName} />
                         </div>
-                        <span className="arrowRight"><i className="fa-solid fa-chevron-right"></i></span>
                     </div>
                     <div className="productText">
 
@@ -81,7 +90,8 @@ export default function PDetail(props){
                         <span className="productDescription">
                             Category:    {productDetail.CName}<br></br>
                             SubCategory: {productDetail.ScName}<br></br>
-                            Material:    {productDetail.PMaterial}
+                            Material:    {productDetail.PDescription}<br></br>
+                            Condition:  <span>{productDetail.PCondition.String}</span>
                         </span>
 
                         <hr/>

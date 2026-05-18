@@ -49,6 +49,7 @@ type Product struct {
 	InStock      bool
 	PCreatedat   time.Time
 	PUpdatedat   time.Time
+	PCondition   sql.NullString
 }
 
 type Subcategory struct {
@@ -59,6 +60,7 @@ type Subcategory struct {
 	ScImg         sql.NullString
 	ScCreatedat   time.Time
 	ScUpdatedat   time.Time
+	ScBanner      sql.NullString
 }
 
 type User struct {

@@ -1,0 +1,38 @@
+.loading-screen{
+    height: 120vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(118deg, rgba(19, 5, 29, 0.19) 9.72%, rgba(70, 18, 18, 0.19) 58.96%), linear-gradient(257deg, #000 5.08%, #000A18 60.92%, #001530 97.93%);
+    margin-top: -10rem;
+    
+}
+
+.loading-border{
+    position: absolute;
+    left: -1rem;
+}
+
+.loading-text{
+    color: #ffffff;
+    font-family: "Russo One";
+    font-size: 7.8rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: 1.5rem;
+    position: relative;
+    padding: 10rem;
+}
+
+
+.loading-image{
+    position:absolute;
+
+    top: 11.5rem;
+    left: 14.99rem;
+}
+
+

@@ -8,6 +8,7 @@ import(
 	"github.com/google/uuid"
 	"github.com/gorilla/mux"
 	"bytes"
+	"os"
 
 )
 
@@ -25,7 +26,7 @@ func SendEnquiryMessage(w http.ResponseWriter, r *http.Request, q *database.Quer
 		return
 	}
 
-	// ---------------- USER MESSAGE ----------------
+	// ---------------- Admin MESSAGE ----------------
 
 	userBody := map[string]interface{}{
 		"integrated_number": "919355499970",
@@ -34,27 +35,32 @@ func SendEnquiryMessage(w http.ResponseWriter, r *http.Request, q *database.Quer
 			"messaging_product": "whatsapp",
 			"type": "template",
 			"template": map[string]interface{}{
-				"name": "enquiry_received_notification",
+				"name": "enquiry_admin",
 				"language": map[string]string{
 					"code":   "en",
 					"policy": "deterministic",
 				},
-				"namespace": "08c0c5a5_75d1_437c_82b2_3aea69a2b95e",
+				"namespace": "d257e643_9a41_4fbc_9a73_8db187936a81",
 				"to_and_components": []map[string]interface{}{
 					{
 						"to": []string{
-							"91" + data.MobileNumber,
+							"919311099970",
 						},
 						"components": map[string]interface{}{
-							"customer_name": map[string]string{
+							"body_customer_name": map[string]string{
 								"type":           "text",
 								"value":          data.Name,
 								"parameter_name": "customer_name",
 							},
-							"product": map[string]string{
+							"body_product_name": map[string]string{
 								"type":           "text",
 								"value":          data.PName,
-								"parameter_name": "product",
+								"parameter_name": "product_name",
+							},
+							"body_customer_number": map[string]string{
+								"type": 			"text",
+								"value": 			data.MobileNumber,
+								"parameter_name": 	"customer_number",
 							},
 						},
 					},
@@ -72,7 +78,7 @@ func SendEnquiryMessage(w http.ResponseWriter, r *http.Request, q *database.Quer
 	)
 
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("authkey", "513937A2uqtb52JSw669f8e6c1P1")
+	req.Header.Set("authkey",  os.Getenv("msg_auth"))
 
 	client := &http.Client{}
 
@@ -87,7 +93,7 @@ func SendEnquiryMessage(w http.ResponseWriter, r *http.Request, q *database.Quer
 
 
 
-	// ---------------- ADMIN MESSAGE ----------------
+	// ---------------- User MESSAGE ----------------
 
 	adminBody := map[string]interface{}{
 		"integrated_number": "919355499970",
@@ -96,16 +102,16 @@ func SendEnquiryMessage(w http.ResponseWriter, r *http.Request, q *database.Quer
 			"messaging_product": "whatsapp",
 			"type": "template",
 			"template": map[string]interface{}{
-				"name": "enquiry_admin",
+				"name": "enquiry_user",
 				"language": map[string]string{
 					"code":   "en",
 					"policy": "deterministic",
 				},
-				"namespace": "08c0c5a5_75d1_437c_82b2_3aea69a2b95e",
+				"namespace": "d257e643_9a41_4fbc_9a73_8db187936a81",
 				"to_and_components": []map[string]interface{}{
 					{
 						"to": []string{
-							"919355499970",
+							"91" + data.MobileNumber,
 						},
 						"components": map[string]interface{}{
 							"body_customer_name": map[string]string{
@@ -117,11 +123,6 @@ func SendEnquiryMessage(w http.ResponseWriter, r *http.Request, q *database.Quer
 								"type":           "text",
 								"value":          data.PName,
 								"parameter_name": "product_name",
-							},
-							"body_cutomer_mobilenumber": map[string]string{
-								"type":           "text",
-								"value":          data.MobileNumber,
-								"parameter_name": "customer_mobilenumber",
 							},
 						},
 					},
@@ -139,7 +140,7 @@ func SendEnquiryMessage(w http.ResponseWriter, r *http.Request, q *database.Quer
 	)
 
 	adminReq.Header.Set("Content-Type", "application/json")
-	adminReq.Header.Set("authkey", "513937A2uqtb52JSw669f8e6c1P1")
+	adminReq.Header.Set("authkey",  os.Getenv("msg_auth"))
 
 	adminResp, err := client.Do(adminReq)
 	if err != nil {

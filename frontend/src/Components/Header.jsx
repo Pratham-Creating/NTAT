@@ -3,6 +3,7 @@ import UserButtonSVG from "../SVGComp/UserButtonSVG";
 import { Link } from "react-router-dom";
 import LogoSVG from "../SVGComp/LogoSVG";
 import "./Styles/Header.css";
+import "./Styles/HeaderMobile.css"
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
@@ -45,7 +46,7 @@ export default function Header(props){
 
 
     return(
-        <section style={{backgroundColor: props.bg.bg, color: props.bg.tx}} className="header">
+        <section  className="header">
             
 
             <div id="headerContainer">

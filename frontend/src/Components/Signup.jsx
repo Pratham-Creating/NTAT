@@ -5,6 +5,9 @@ import TableSVG from "../SVGComp/TableSVG";
 import {Link} from "react-router-dom"
 import "./Styles/Signup.css";
 import { useEffect, useState } from "react";
+import { useLoader } from "../Layouts/LoaderProvider"
+import toast from "react-hot-toast";
+
 
 export default function  Signup(){
 
@@ -25,6 +28,9 @@ export default function  Signup(){
     //To get the otp entered by user
     const [otp,setOtp] = useState("");
 
+    const {setLoading} = useLoader();
+
+
     const[isPass,setIsPass] = useState(false)
     const [password,setPassword] = useState("");
     const [repassword, setRepassword] = useState("");
@@ -40,6 +46,9 @@ export default function  Signup(){
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        setLoading(true);
+
+
         const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/request_otp`, {
             method: "POST",
             headers: {
@@ -50,15 +59,28 @@ export default function  Signup(){
 
         if (res.ok) {
             setOtpMode(true);
+            toast.success("OTP sent to entered Mail ID",{
+                style: {
+                    width: '30rem',
+                    height: '15rem',
+                    fontSize: '2.5rem',
+                }
+            });
         } else {
-            console.log("Error sending OTP");
+            toast.error("Data Entered Is Invalid");
         }
+        setLoading(false);
+
     };
 
     const handlePasswordSubmit = async (e) =>{
         e.preventDefault();
 
+        setLoading(true);
+
+
         if (password == repassword){
+
             const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/generate_password`, {
                 method : "POST",
                 headers : {
@@ -73,6 +95,8 @@ export default function  Signup(){
             if (res.ok){
                 //Auto Login 
 
+                
+
                 const loginRes = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`,{
                     method: "POST",
                     headers : {
@@ -85,10 +109,16 @@ export default function  Signup(){
                     })
                 });
 
-
+                setLoading(false);
                 window.location.href = "/home";
 
-
+                toast.success("Account Created Successfully",{
+                    style: {
+                        width: '30rem',
+                        height: '15rem',
+                        fontSize: '2.5rem',
+                    }
+                });
             }
         }
         
@@ -97,6 +127,8 @@ export default function  Signup(){
 
     const handleOTPSubmit = async (e) =>{
         e.preventDefault();
+
+        setLoading(true);
 
         const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/check_otp`,{
             method : "POST",
@@ -110,10 +142,19 @@ export default function  Signup(){
         });
 
         if(res.ok){
+
             setIsPass(true)
+            toast.success("Please Create a passoword for your account",{
+                style: {
+                    width: '30rem',
+                    height: '15rem',
+                    fontSize: '2.5rem',
+                }
+            });
         }else{
             console.log("Error")
         }
+        setLoading(false);
     }
 
     

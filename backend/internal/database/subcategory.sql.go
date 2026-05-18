@@ -14,7 +14,7 @@ import (
 )
 
 const getSubcategoryByCategory = `-- name: GetSubcategoryByCategory :many
-SELECT subcategory.sc_id, subcategory.c_id, subcategory.sc_name, subcategory.sc_description, subcategory.sc_img, subcategory.sc_createdat, subcategory.sc_updatedat,c.c_name,c.c_img,c.c_description FROM subcategory
+SELECT subcategory.sc_id, subcategory.c_id, subcategory.sc_name, subcategory.sc_description, subcategory.sc_img, subcategory.sc_createdat, subcategory.sc_updatedat, subcategory.sc_banner,c.c_name,c.c_img,c.c_description FROM subcategory
 JOIN category c ON subcategory.c_id = c.c_id
 WHERE c.c_id = $1
 `
@@ -27,6 +27,7 @@ type GetSubcategoryByCategoryRow struct {
 	ScImg         sql.NullString
 	ScCreatedat   time.Time
 	ScUpdatedat   time.Time
+	ScBanner      sql.NullString
 	CName         string
 	CImg          sql.NullString
 	CDescription  sql.NullString
@@ -49,6 +50,7 @@ func (q *Queries) GetSubcategoryByCategory(ctx context.Context, cID uuid.UUID) (
 			&i.ScImg,
 			&i.ScCreatedat,
 			&i.ScUpdatedat,
+			&i.ScBanner,
 			&i.CName,
 			&i.CImg,
 			&i.CDescription,

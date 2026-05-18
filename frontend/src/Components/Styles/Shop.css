@@ -2,22 +2,9 @@
     display: flex;
     flex-direction: row;
     width: auto;
-    height: 108.0rem;
+    min-height: 100vh;
+    background: linear-gradient(118deg, rgba(19, 5, 29, 0.19) 9.72%, rgba(70, 18, 18, 0.19) 58.96%), linear-gradient(257deg, #000 5.08%, #000A18 60.92%, #001530 97.93%);
 }
-
-
-
-
-.shopCategories{
-    display: flex;
-    flex-direction: row;
-    margin-top: 9.9rem;
-    margin-bottom: 13rem;
-}
-
-
-
-
 
 
 
@@ -37,6 +24,7 @@
 
 
 .shopCategoriesLeft span{
+    
     position:absolute;
     color: white;
     letter-spacing: 2%;
@@ -61,7 +49,7 @@
     left: 10rem;
     font-size: 2.8rem;
     letter-spacing: 2%;
-    color: #000000;
+    color: #5e5e5e;
     font-weight: 500;   
     z-index: 0;
 
@@ -100,9 +88,11 @@
 }
 
 .shopCategoriesRightHeading{
-    font-size: 5rem;
+    font-size: 6rem;
     letter-spacing: 5%;
-    color: #513B3C;
+    font-family: "Russo one";
+
+    color: #dadada;
     font-weight: 700;
 }
 
@@ -112,16 +102,20 @@
 }
 
 
-.shopCategoriesRightBox div {
+.shopCategoriesRightBox {
     position: absolute;
     display: flex;
-    flex-direction: column;
-    align-items: center;   /* horizontal center */
-    justify-content: center; /* vertical center (if needed) */
+    flex-direction: row;
+    align-items: center;   
+    justify-content: center;
     text-align: center;
-    top: 17.5rem;
+    margin-left: 6rem;
+    gap: 2rem;
+    top: 18.5rem;
 
 }
+
+
 
 .shopCategoriesRightBox div span{
     position:absolute;
@@ -129,9 +123,11 @@
     letter-spacing: 0.05rem;
     font-weight: 500;
     color: #3C3C3C;
-    top:1.5rem;
+    top: 2rem;
+    left: 03rem;
     
 }
+
 .shopCategoriesRightBox div:hover{
     cursor: pointer;
 }
@@ -163,7 +159,8 @@
     font-size: 3rem;
     letter-spacing: 0.05rem;
     font-weight: 300;
-    color: rgba(81, 59, 60, 1);
+    color: #dadada;
+
     margin-top: 2.413rem;
 }
 
@@ -171,27 +168,52 @@
     display: flex;
     flex-direction: row;
     gap: 8rem;
-    margin-top: 5rem;
+    margin-top: 1rem;
 }
 .subcategoryCard{
     width: 26.6rem;
-    height: 35.1rem;
-    background-color: rgba(185, 215, 255, 1);
+    height: 39.1rem;
+    border-radius: 1rem;    
+    background-color: rgb(179, 160, 160);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
-    border-radius: 1rem;
     
 }
 .cardImage{
-    width: 23.4rem;
-    height: 23.6rem;
+    width: 24.6rem;
+    height: 33.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0,0.7);
+    margin-top: 1rem;
+
+    transition: background-color 0.3s ease;
+
+}
+
+
+.cardImage img{
+    max-width: 24.4rem;
+    max-height: 30.6rem;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+.cardImage:hover{
+    background-color: #000000;
+}
+
 .cardText{
-    font-size: 3.5rem;
+    font-size: 2.9rem;
     font-weight: 700;
-    color: rgba(80, 0, 1, 1);
+    font-family: "Russo One";
+    letter-spacing: 5%;
+    color: rgb(37, 17, 4);
     text-align: center;
+    margin: 2rem 0rem;
 }

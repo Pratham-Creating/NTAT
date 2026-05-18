@@ -110,3 +110,11 @@
     color: rgb(175, 243, 255);
 }
 
+
+
+#productTableBody button:hover{
+    background-color: green;
+    color: black;
+    font-weight: 700;
+    
+}

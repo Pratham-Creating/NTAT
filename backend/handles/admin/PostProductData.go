@@ -7,6 +7,7 @@ import(
 	"github.com/Pratham-Creating/NTAT/handles"
 	"github.com/shopspring/decimal"
 	"github.com/google/uuid"
+	"database/sql"
 
 )
 
@@ -17,6 +18,7 @@ type ProductData struct{
 	PPrice 			decimal.Decimal	 `json:"p_price"`
 	PImg    		string			 `json:"p_img"`
 	PDescription 	string			 `json:"p_description"`
+	PCondition		*string			 `json:"p_condition"`
 }
 
 
@@ -42,6 +44,19 @@ func PostProductData(w http.ResponseWriter, r *http.Request, q *database.Queries
 		return
 	}
 
+	var condition sql.NullString
+
+	if pdata.PCondition!= nil{
+		condition = sql.NullString{
+			String: *pdata.PCondition,
+			Valid: true,
+		}
+	}else {
+		condition = sql.NullString{
+			Valid: false,
+		}
+	}
+
 	ctx := r.Context()
 	_, err2 := q.AddNewProduct(ctx,database.AddNewProductParams{
 		ScID: pdata.SCID,
@@ -50,6 +65,7 @@ func PostProductData(w http.ResponseWriter, r *http.Request, q *database.Queries
 		PPrice: pdata.PPrice,
 		PImg: pdata.PImg,
 		PDescription: pdata.PDescription,
+		PCondition : condition,
 	})
 
 	if err2 != nil{

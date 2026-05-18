@@ -12,13 +12,13 @@
     justify-content: space-evenly;
     align-items: center;
     margin-left: 10rem;
-    background-color: rgba(240, 240, 240, 1);
+    background-color: rgb(255, 255, 255);
 }
 
 
 .PImage{
-    width: 75.2rem ;
-    height: 67rem;
+    max-width: 75.2rem ;
+    max-height: 67rem;
 }
 
 .arrowRight, .arrowLeft{
@@ -30,6 +30,7 @@
     flex-direction: column;
     align-items: flex-start;
     margin-left: 5rem;
+    
 
 }
 
@@ -38,11 +39,12 @@
   height: 0.1rem;
   background-color: #000;
   border: none;
-  margin: 6rem 0rem;
+  margin: 5rem 0rem;
 }
 
 .productTitle{
     font-size: 6rem;
+    font-family: "Russo One";
     font-weight: 200;
 
 }
@@ -51,11 +53,12 @@
 
 .productDescription{
     margin-top: 4rem;
-    font-size: 3rem;
+    font-size: 2.5rem;
     color: rgba(88, 88, 88, 1);
     font-weight: 400;
 
     line-height: 6rem;
+    font-weight: 400;
 
 }
 
@@ -87,15 +90,45 @@
     
 }
 
-.productButton div button{
+
+
+
+
+.enquireButton button{
     height: 7.4rem;
     width: 31.1rem;
-    background-color: #B9D7FF;
-    color: #513B3C;
+    background-color: rgb(233, 193, 62);
+    color: #000000;
     font-size: 3.5rem;
     border-radius: 0.5rem;
 }
 
+.enquireButton button:hover{
+    height: 7.4rem;
+    width: 31.1rem;
+    background-color: rgb(255, 255, 255);
+    border: 0.3rem solid rgb(233, 193, 62);
+
+    font-size: 3.5rem;
+    border-radius: 0.5rem;
+}
+
+.addButton button{
+    height: 7.4rem;
+    width: 31.1rem;
+    background-color: #ffffff;
+    border: 0.3rem solid rgb(233, 193, 62);
+
+    color: #000000;
+    font-size: 3.5rem;
+    border-radius: 0.5rem;
+}
+
+.addButton button:hover{
+   
+    background-color: rgb(233, 193, 62,0.5);
+
+}
 
 
 .productButton div span{

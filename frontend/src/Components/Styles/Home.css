@@ -16,7 +16,7 @@
     height: 96rem;
     font-family: "Russo One";
     position: relative;
-    background: radial-gradient(27.7% 46.48% at 50% 52.31%, #223455 0%, #151D2B 100%);
+    background: linear-gradient(118deg, rgba(19, 5, 29, 0.19) 9.72%, rgba(70, 18, 18, 0.19) 58.96%), linear-gradient(257deg, #000 5.08%, #000A18 60.92%, #001530 97.93%);
 
 
 }

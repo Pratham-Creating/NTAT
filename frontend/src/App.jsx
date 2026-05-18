@@ -14,6 +14,8 @@ import Home from "./Components/HomePage/Home";
 import ContactUs from "./Components/ContactUs";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
+import {Toaster} from "react-hot-toast";
+
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,7 +42,7 @@ export default function App(){
           setUser(null);
       });
 
-  }, [location]);
+  }, []);
 
 
 
@@ -48,6 +50,7 @@ export default function App(){
 
   return(
     <BrowserRouter>
+      <Toaster position="top-right" />
       <Routes>
 
         <Route path="/" element={<MainLayout user = {user} />}>
