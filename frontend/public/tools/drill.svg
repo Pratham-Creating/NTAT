@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#15181E"/>
+  <path d="M0 60H400M0 150H400M0 240H400M80 0V300M200 0V300M320 0V300" stroke="#242933" stroke-width="1"/>
+  <g transform="translate(200,150) rotate(-32)">
+    <rect x="-135" y="-14" width="100" height="28" rx="2" fill="#9DA5B4" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="-35" y="-14" width="150" height="28" fill="#3B4250" stroke="#A0AABB" stroke-width="1.5"/>
+    <path d="M-28 -14 C-10 0, -2 0, 12 14 M4 -14 C22 0, 30 0, 44 14 M36 -14 C54 0, 62 0, 76 14 M68 -14 C86 0, 94 0, 108 14" stroke="#D7DEE8" stroke-width="6" stroke-linecap="round"/>
+    <polygon points="115,-14 140,0 115,14" fill="#C97A16" stroke="#F4B856" stroke-width="1.5"/>
+  </g>
+  <text x="24" y="274" fill="#8C93A0" font-family="monospace" font-size="11" letter-spacing="2">DIN 338 // TWIST DRILL SPECIMEN</text>
+</svg>

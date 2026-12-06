@@ -1,0 +1,586 @@
+/* ==========================================================================
+   Shop Page — Circular SVG Categories, 3D Tilt Photo Card & Subcategory Focus
+   ========================================================================== */
+
+.shop-page {
+  padding-top: 38px;
+  padding-bottom: 64px;
+}
+
+.shop-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.shop-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin-top: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Circular SVG Category Selector
+   -------------------------------------------------------------------------- */
+
+.shop-cat-strip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(14px, 2.6vw, 30px);
+  margin-bottom: 34px;
+  padding: 8px 0 4px;
+}
+
+.shop-cat-dial-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 172px;
+  height: 172px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--ink);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shop-cat-dial-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.shop-cat-dial-btn.is-active {
+  transform: translateY(-5px) scale(1.06);
+  filter: drop-shadow(0 14px 26px rgba(196, 116, 18, 0.24));
+}
+
+[data-theme='dark'] .shop-cat-dial-btn.is-active {
+  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.72));
+}
+
+.shop-cat-dial-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--tin-bright);
+}
+
+.shop-cat-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.shop-dial-face {
+  fill: var(--surface);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.shop-cat-dial-btn:hover .shop-dial-face {
+  stroke: var(--tin);
+}
+
+.shop-cat-dial-btn.is-active .shop-dial-face {
+  fill: var(--graphite);
+  stroke: var(--tin-bright);
+  stroke-width: 2;
+}
+
+.shop-dial-track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.5;
+  transition: stroke 0.25s ease;
+}
+
+.shop-dial-arc {
+  fill: none;
+  stroke: var(--tin);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease, opacity 0.25s ease;
+}
+
+.shop-cat-dial-btn.is-active .shop-dial-arc {
+  stroke: var(--tin-bright);
+}
+
+.shop-dial-inner-ring {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.85;
+  transition: stroke 0.25s ease, opacity 0.25s ease;
+}
+
+.shop-cat-dial-btn.is-active .shop-dial-inner-ring {
+  stroke: rgba(242, 169, 59, 0.45);
+  opacity: 1;
+}
+
+.shop-dial-ticks line {
+  stroke: var(--border-strong);
+  stroke-width: 1.25;
+  transition: stroke 0.25s ease;
+}
+
+.shop-cat-dial-btn.is-active .shop-dial-ticks line {
+  stroke: var(--tin-bright);
+}
+
+.shop-dial-index {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  fill: var(--tin);
+  transition: fill 0.25s ease;
+}
+
+.shop-cat-dial-btn.is-active .shop-dial-index {
+  fill: var(--tin-bright);
+}
+
+.shop-dial-label {
+  font-family: var(--font-display);
+  font-weight: 400;
+  fill: var(--ink);
+  letter-spacing: -0.01em;
+  transition: fill 0.25s ease;
+}
+
+.shop-cat-dial-btn.is-active .shop-dial-label {
+  fill: #ffffff;
+}
+
+.shop-dial-count {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  fill: var(--ink-muted);
+  text-transform: uppercase;
+  transition: fill 0.25s ease;
+}
+
+.shop-cat-dial-btn.is-active .shop-dial-count {
+  fill: rgba(226, 232, 240, 0.78);
+}
+
+/* --------------------------------------------------------------------------
+   Focused Workspace: Left 3D Tilt Photo Card + Right Subcategory Focus Grid
+   -------------------------------------------------------------------------- */
+
+.shop-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.94fr) 1.06fr;
+  gap: clamp(22px, 3vw, 36px);
+  align-items: center;
+}
+
+/* 3D Tilt Perspective Card (matching ShopLocationsSection physics) */
+.shop-tilt-perspective {
+  perspective: 850px;
+}
+
+.shop-tilt-card {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #080a0e;
+  transform-style: preserve-3d;
+  will-change: transform;
+  box-shadow:
+    var(--sx, 0px) var(--sy, 32px) 62px -24px rgba(10, 14, 20, 0.58),
+    0 0 0 1px rgba(227, 150, 42, 0.16);
+  aspect-ratio: 4 / 3;
+  transition: border-color 0.25s ease;
+  cursor: pointer;
+  display: block;
+}
+
+[data-theme='dark'] .shop-tilt-card {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    var(--sx, 0px) var(--sy, 34px) 70px -24px rgba(0, 0, 0, 0.94),
+    0 0 0 1px rgba(227, 150, 42, 0.18);
+}
+
+.shop-tilt-card:hover {
+  border-color: rgba(227, 150, 42, 0.62);
+}
+
+.shop-tilt-card:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 0 0 6px var(--tin-bright),
+    var(--sx, 0px) var(--sy, 32px) 62px -24px rgba(10, 14, 20, 0.58);
+}
+
+.shop-tilt-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.shop-tilt-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.shop-tilt-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.03) brightness(0.94);
+}
+
+.shop-tilt-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.32) 0%,
+    transparent 34%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+}
+
+.shop-tilt-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    circle 280px at var(--mx, 50%) var(--my, 50%),
+    rgba(246, 203, 126, 0.2) 0%,
+    rgba(255, 255, 255, 0.05) 38%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+}
+
+.shop-tilt-perspective:hover .shop-tilt-sheen {
+  opacity: 1;
+}
+
+.shop-tilt-overlay-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  transform: translateZ(42px);
+  pointer-events: none;
+}
+
+.shop-tilt-badge {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 3px;
+  background: rgba(8, 10, 14, 0.82);
+  border: 1px solid rgba(227, 150, 42, 0.48);
+  color: #f6cb7e;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.shop-tilt-hint {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.shop-tilt-overlay-bottom {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  transform: translateZ(48px);
+  pointer-events: none;
+}
+
+.shop-tilt-caption-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.58rem);
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0 0 3px;
+}
+
+.shop-tilt-caption-sub {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  color: rgba(226, 232, 240, 0.82);
+}
+
+.shop-tilt-cta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 4px;
+  background: rgba(227, 150, 42, 0.92);
+  color: #0d1015;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Right Panel: Focused Category & Subcategories
+   -------------------------------------------------------------------------- */
+
+.shop-sub-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 2.5vw, 28px);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.shop-sub-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.shop-sub-panel-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.shop-sub-panel-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.shop-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.shop-sub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease;
+}
+
+.shop-sub-card:hover,
+.shop-sub-card:focus-visible,
+.shop-sub-card.is-focused {
+  border-color: var(--tin);
+  background: var(--surface);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -14px rgba(196, 116, 18, 0.45);
+  outline: none;
+}
+
+[data-theme='dark'] .shop-sub-card:hover,
+[data-theme='dark'] .shop-sub-card:focus-visible,
+[data-theme='dark'] .shop-sub-card.is-focused {
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.85);
+}
+
+.shop-sub-card:focus-visible {
+  box-shadow: 0 0 0 3px var(--tin-soft), 0 0 0 2px var(--tin-bright);
+}
+
+.shop-sub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.shop-sub-idx {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--tin);
+}
+
+.shop-sub-name {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.shop-sub-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.shop-sub-arrow {
+  color: var(--tin);
+  transition: transform 0.2s ease;
+}
+
+.shop-sub-card:hover .shop-sub-arrow,
+.shop-sub-card:focus-visible .shop-sub-arrow,
+.shop-sub-card.is-focused .shop-sub-arrow {
+  transform: translateX(3px);
+}
+
+/* Single-line Focused Subcategory Preview Bar */
+.shop-focus-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-alt);
+  min-height: 48px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.shop-focus-bar.has-sub {
+  border-style: solid;
+  border-color: var(--tin);
+  background: var(--tin-soft);
+}
+
+.shop-focus-bar-text {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.shop-focus-bar.has-sub .shop-focus-bar-text {
+  color: var(--ink);
+}
+
+.shop-focus-bar-tag {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tin);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .shop-stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-cat-dial-btn {
+    width: 148px;
+    height: 148px;
+  }
+}
+
+@media (max-width: 600px) {
+  .shop-cat-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    gap: 14px;
+  }
+
+  .shop-cat-dial-btn {
+    width: 142px;
+    height: 142px;
+  }
+
+  .shop-sub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-tilt-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-cat-dial-btn,
+  .shop-dial-arc,
+  .shop-sub-card,
+  .shop-sub-arrow {
+    transition: none;
+  }
+}

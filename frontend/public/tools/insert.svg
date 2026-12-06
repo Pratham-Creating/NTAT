@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#15181E"/>
+  <path d="M0 60H400M0 150H400M0 240H400M80 0V300M200 0V300M320 0V300" stroke="#242933" stroke-width="1"/>
+  <g transform="translate(200,150)">
+    <polygon points="0,-78 68,0 0,78 -68,0" fill="#C97A16" stroke="#F7CA74" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="0,-58 50,0 0,58 -50,0" fill="#A6610C" stroke="#E8A944" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="22" fill="#15181E" stroke="#F7CA74" stroke-width="2.5"/>
+    <circle cx="0" cy="-64" r="3" fill="#FFF3D1"/>
+    <circle cx="0" cy="64" r="3" fill="#FFF3D1"/>
+  </g>
+  <text x="24" y="274" fill="#8C93A0" font-family="monospace" font-size="11" letter-spacing="2">ISO CNMG // INDEXABLE CARBIDE INSERT</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#15181E"/>
+  <path d="M0 60H400M0 150H400M0 240H400M80 0V300M200 0V300M320 0V300" stroke="#242933" stroke-width="1"/>
+  <g transform="translate(200,150) rotate(-32)">
+    <!-- Square drive -->
+    <rect x="-135" y="-12" width="22" height="24" rx="2" fill="#8E96A3" stroke="#C5CCD6" stroke-width="1.5"/>
+    <!-- Shank -->
+    <rect x="-113" y="-16" width="88" height="32" fill="#B8C0CC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <!-- Neck -->
+    <rect x="-25" y="-13" width="18" height="26" fill="#7D8593"/>
+    <!-- TiN Gold Threaded Flutes -->
+    <rect x="-7" y="-18" width="120" height="36" rx="4" fill="#C97A16" stroke="#F4B856" stroke-width="1.5"/>
+    <path d="M5 -18 L25 18 M25 -18 L45 18 M45 -18 L65 18 M65 -18 L85 18 M85 -18 L105 18" stroke="#6B3E07" stroke-width="5" stroke-linecap="round"/>
+    <path d="M10 -18 L30 18 M30 -18 L50 18 M50 -18 L70 18 M70 -18 L90 18" stroke="#FAD07A" stroke-width="1.5"/>
+    <!-- Chamfer tip -->
+    <polygon points="113,-18 134,-8 134,8 113,18" fill="#D98B26" stroke="#F4B856" stroke-width="1.5"/>
+  </g>
+  <text x="24" y="274" fill="#8C93A0" font-family="monospace" font-size="11" letter-spacing="2">DIN 371 // SPIRAL TAP SPECIMEN</text>
+</svg>

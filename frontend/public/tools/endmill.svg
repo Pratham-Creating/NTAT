@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#15181E"/>
+  <path d="M0 60H400M0 150H400M0 240H400M80 0V300M200 0V300M320 0V300" stroke="#242933" stroke-width="1"/>
+  <g transform="translate(200,150) rotate(-32)">
+    <rect x="-135" y="-17" width="105" height="34" rx="2" fill="#AEB6C4" stroke="#F1F5F9" stroke-width="1.5"/>
+    <rect x="-90" y="-17" width="24" height="10" fill="#525A69"/>
+    <rect x="-30" y="-17" width="150" height="34" fill="#464B57" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M-20 -17 L15 17 M15 -17 L50 17 M50 -17 L85 17 M85 -17 L120 17" stroke="#C97A16" stroke-width="7"/>
+    <path d="M-16 -17 L19 17 M19 -17 L54 17 M54 -17 L89 17" stroke="#F6C167" stroke-width="1.5"/>
+  </g>
+  <text x="24" y="274" fill="#8C93A0" font-family="monospace" font-size="11" letter-spacing="2">HRC 55 // 4-FLUTE CARBIDE ENDMILL</text>
+</svg>
