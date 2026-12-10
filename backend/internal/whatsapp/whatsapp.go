@@ -217,15 +217,15 @@ func FormatCustomerMessage(enq models.Enquiry) string {
 	if len(enq.Items) > 0 {
 		fmt.Fprintf(&b, "Your enquiry (*%s*) for the following product(s) has been sent successfully to *Neena Tools & Traders (Kale Taps)*:\n\n", enq.EnquiryCode)
 		for i, it := range enq.Items {
-			cond := strings.ToUpper(strings.TrimSpace(it.SelectedCondition))
-			if cond == "" {
-				cond = "NEW"
+			cond := "New Piece"
+			if strings.EqualFold(strings.TrimSpace(it.SelectedCondition), "old") {
+				cond = "Old Piece"
 			}
 			skuPart := ""
 			if strings.TrimSpace(it.ProductSKU) != "" {
 				skuPart = fmt.Sprintf(" (SKU: %s)", strings.TrimSpace(it.ProductSKU))
 			}
-			fmt.Fprintf(&b, "%d. %s%s — Condition: %s, Qty: %d\n", i+1, it.ProductName, skuPart, cond, it.Quantity)
+			fmt.Fprintf(&b, "%d. %s%s — %s, Qty: %d\n", i+1, it.ProductName, skuPart, cond, it.Quantity)
 		}
 		b.WriteString("\n")
 	} else {
@@ -266,9 +266,9 @@ func FormatAdminMessage(enq models.Enquiry) string {
 	if len(enq.Items) > 0 {
 		b.WriteString("\n*Requested Product(s):*\n")
 		for i, it := range enq.Items {
-			cond := strings.ToUpper(strings.TrimSpace(it.SelectedCondition))
-			if cond == "" {
-				cond = "NEW"
+			cond := "New Piece"
+			if strings.EqualFold(strings.TrimSpace(it.SelectedCondition), "old") {
+				cond = "Old Piece"
 			}
 			skuPart := ""
 			if strings.TrimSpace(it.ProductSKU) != "" {
@@ -278,7 +278,7 @@ func FormatAdminMessage(enq models.Enquiry) string {
 			if it.QuotedUnitPrice > 0 {
 				pricePart = fmt.Sprintf(", Indicative: ₹%.0f", it.QuotedUnitPrice)
 			}
-			fmt.Fprintf(&b, "%d. %s%s — Condition: %s, Qty: %d%s\n", i+1, it.ProductName, skuPart, cond, it.Quantity, pricePart)
+			fmt.Fprintf(&b, "%d. %s%s — %s, Qty: %d%s\n", i+1, it.ProductName, skuPart, cond, it.Quantity, pricePart)
 		}
 	}
 
@@ -411,6 +411,12 @@ func sendViaMeta(ctx context.Context, eff EffectiveConfig, client *http.Client, 
 	version := strings.TrimSpace(eff.MetaAPIVersion)
 	if version == "" {
 		version = defaultAPIVersion
+	} else if !strings.HasPrefix(version, "v") {
+		version = "v" + version
+	}
+	token := strings.TrimSpace(eff.MetaAccessToken)
+	if len(token) >= 7 && strings.EqualFold(token[:7], "bearer ") {
+		token = strings.TrimSpace(token[7:])
 	}
 	baseURL := strings.TrimRight(firstNonEmpty(eff.MetaBaseURL, defaultMetaBaseURL), "/")
 	endpoint := fmt.Sprintf("%s/%s/%s/messages", baseURL, url.PathEscape(version), url.PathEscape(eff.MetaPhoneNumberID))
@@ -435,7 +441,7 @@ func sendViaMeta(ctx context.Context, eff EffectiveConfig, client *http.Client, 
 	if err != nil {
 		return "", err
 	}
-	req.Header.Set("Authorization", "Bearer "+eff.MetaAccessToken)
+	req.Header.Set("Authorization", "Bearer "+token)
 	req.Header.Set("Content-Type", "application/json")
 
 	resp, err := client.Do(req)
@@ -448,11 +454,20 @@ func sendViaMeta(ctx context.Context, eff EffectiveConfig, client *http.Client, 
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		var metaErr struct {
 			Error struct {
-				Message string `json:"message"`
-				Code    int    `json:"code"`
+				Message   string `json:"message"`
+				Code      int    `json:"code"`
+				ErrorData struct {
+					Details string `json:"details"`
+				} `json:"error_data"`
 			} `json:"error"`
 		}
 		if json.Unmarshal(respBytes, &metaErr) == nil && metaErr.Error.Message != "" {
+			if metaErr.Error.ErrorData.Details != "" {
+				return "", fmt.Errorf("Meta API (%d, code %d): %s — %s", resp.StatusCode, metaErr.Error.Code, metaErr.Error.Message, metaErr.Error.ErrorData.Details)
+			}
+			if metaErr.Error.Code != 0 {
+				return "", fmt.Errorf("Meta API (%d, code %d): %s", resp.StatusCode, metaErr.Error.Code, metaErr.Error.Message)
+			}
 			return "", fmt.Errorf("Meta API (%d): %s", resp.StatusCode, metaErr.Error.Message)
 		}
 		return "", fmt.Errorf("Meta API returned HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(respBytes)))

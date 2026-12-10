@@ -1,0 +1,24 @@
+{
+  "name": "ntat-kale-taps-frontend",
+  "compatibility_date": "2026-12-06",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    {
+      "pattern": "kaletaps.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.kaletaps.com",
+      "custom_domain": true
+    }
+  ]
+}

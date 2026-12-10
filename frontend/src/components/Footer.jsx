@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Wrench } from 'lucide-react';
+import { MapPin, Phone, Mail, Wrench, Linkedin, Github } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
 
 export default function Footer() {
@@ -95,8 +95,57 @@ export default function Footer() {
             color: '#7f8796',
           }}
         >
-          <span>© {new Date().getFullYear()} {branding.business_name || 'Neena Tools & Traders'} (Kale Taps). All rights reserved.</span>
+          <span>© {new Date().getFullYear()} {branding.business_name || 'Neena Tools & Traders'} ({branding.popular_name || 'Kale Taps'}). All rights reserved.</span>
           <span className="font-mono">DIRECT COUNTER QUOTES &amp; BULK WORKSHOP ENQUIRIES</span>
+        </div>
+
+        <div
+          style={{
+            marginTop: 14,
+            paddingTop: 14,
+            borderTop: '1px solid #1e232c',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 12,
+            fontSize: '0.8rem',
+            color: '#9aa3b2',
+          }}
+        >
+          <span>
+            Created By <strong style={{ color: '#fff', fontWeight: 600 }}>Pratham Chitkara</strong>
+          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+            <a
+              href="mailto:prathamlinux@gmail.com"
+              aria-label="Email Pratham Chitkara"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#cfd5e0' }}
+            >
+              <Mail size={15} style={{ color: 'var(--tin-bright)' }} />
+              <span>prathamlinux@gmail.com</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/pratham-chitkara/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Pratham Chitkara on LinkedIn"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#cfd5e0' }}
+            >
+              <Linkedin size={15} style={{ color: 'var(--tin-bright)' }} />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href="https://github.com/Pratham-Creating"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Pratham Chitkara on GitHub"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#cfd5e0' }}
+            >
+              <Github size={15} style={{ color: 'var(--tin-bright)' }} />
+              <span>GitHub</span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>

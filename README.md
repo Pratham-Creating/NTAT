@@ -43,3 +43,6 @@ When an enquiry is submitted (single product page, Enquiry Cart, or Contact page
 Configure credentials either via environment variables (see `.env.example`) or directly in **Admin Dashboard → Website & Locations → WhatsApp Enquiry Notifications**:
 - **Meta WhatsApp Cloud API (Recommended)**: Set `WHATSAPP_META_PHONE_NUMBER_ID` and `WHATSAPP_META_ACCESS_TOKEN` (optional `WHATSAPP_META_API_VERSION`, default `v21.0`).
 - **Twilio WhatsApp API**: Set `WHATSAPP_TWILIO_ACCOUNT_SID`, `WHATSAPP_TWILIO_AUTH_TOKEN`, and `WHATSAPP_TWILIO_FROM_NUMBER`.
+
+## Production Deployment
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for the complete setup guide covering **Neon PostgreSQL**, **Cloudflare R2** (product image storage), **Google Cloud Run** (Go backend), and **Cloudflare Pages / Workers** (React frontend).

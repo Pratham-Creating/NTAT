@@ -60,16 +60,16 @@ export default function Navbar() {
       {/* Top Industrial Shop Strip */}
       <div className="utility-bar">
         <div className="container utility-inner">
-          <div className="utility-group">
+          <div className="utility-group utility-meta">
             <span className="utility-item font-mono">
               GSTIN: {branding.gst_number || '27AABCN0000K1Z5'}
             </span>
             <span className="utility-item">
               <Clock size={12} style={{ color: 'var(--tin-bright)' }} />
-              Mon – Sat · 9:30 AM – 7:30 PM
+              {contact.counter_hours || 'Mon – Sat · 9:30 AM – 7:30 PM'}
             </span>
           </div>
-          <div className="utility-group">
+          <div className="utility-group utility-phone">
             <span className="utility-item font-mono">
               <Phone size={12} style={{ color: 'var(--tin-bright)' }} />
               Counter Desk: {contact.primary_phone || '+91 98220 00112'}
@@ -118,26 +118,18 @@ export default function Navbar() {
               {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
             </button>
 
-            <Link to="/cart" className="btn btn-outline btn-sm" onClick={() => setMenuOpen(false)}>
+            <Link to="/cart" className="btn btn-outline btn-sm nav-cart-btn" onClick={() => setMenuOpen(false)}>
               <ShoppingBag size={15} />
-              <span>Enquiry Cart</span>
+              <span className="nav-btn-label">Enquiry Cart</span>
               {totalCount > 0 && (
-                <span
-                  className="pill"
-                  style={{
-                    background: 'var(--tin)',
-                    color: '#fff',
-                    borderColor: 'var(--tin)',
-                    padding: '1px 6px',
-                  }}
-                >
+                <span className="pill nav-cart-badge">
                   {totalCount}
                 </span>
               )}
             </Link>
 
             {isAuthenticated ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div className="nav-user-group">
                 {isAdmin ? (
                   <Link
                     to="/admin"
@@ -145,24 +137,25 @@ export default function Navbar() {
                     onClick={() => setMenuOpen(false)}
                   >
                     <SlidersHorizontal size={14} />
-                    <span>Manage Store</span>
+                    <span className="nav-btn-label">Manage Store</span>
                   </Link>
                 ) : (
-                  <span className="pill" style={{ padding: '6px 10px' }}>
+                  <span className="pill nav-user-pill">
                     <User size={13} />
-                    <span>{user?.name || user?.admin_id}</span>
+                    <span className="nav-user-name">{user?.name || user?.admin_id}</span>
                   </span>
                 )}
                 <button
                   type="button"
-                  className="btn btn-outline btn-sm"
+                  className="btn btn-outline btn-sm nav-icon-btn"
                   onClick={() => {
                     logout();
                     setMenuOpen(false);
                   }}
                   title="Sign Out"
+                  aria-label="Sign Out"
                 >
-                  <LogOut size={14} />
+                  <LogOut size={15} />
                 </button>
               </div>
             ) : (
@@ -172,7 +165,7 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(false)}
               >
                 <User size={14} />
-                <span>Sign In</span>
+                <span className="nav-btn-label">Sign In</span>
               </Link>
             )}
 

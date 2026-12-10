@@ -238,3 +238,35 @@ func TestSendEnquiryNotifications_Twilio(t *testing.T) {
 		t.Errorf("admin message missing customer: %s", received["whatsapp:+919822000112"])
 	}
 }
+
+func TestSendViaMeta_ErrorCodeAndNormalization(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/v21.0/999888/messages" {
+			t.Errorf("expected normalized version path /v21.0/999888/messages, got %s", r.URL.Path)
+		}
+		if r.Header.Get("Authorization") != "Bearer raw-tok" {
+			t.Errorf("expected stripped Bearer prefix, got %q", r.Header.Get("Authorization"))
+		}
+		w.WriteHeader(http.StatusBadRequest)
+		_, _ = w.Write([]byte(`{"error":{"message":"Re-engagement message","code":131047,"error_data":{"details":"More than 24 hours have passed"}}}`))
+	}))
+	defer srv.Close()
+
+	eff := EffectiveConfig{
+		ActiveProvider:     ProviderMeta,
+		Configured:         true,
+		DefaultCountryCode: "91",
+		MetaAccessToken:    "Bearer raw-tok",
+		MetaPhoneNumberID:  "999888",
+		MetaAPIVersion:     "21.0",
+		MetaBaseURL:        srv.URL,
+	}
+
+	st := SendTestMessage(context.Background(), eff, srv.Client(), "9822000112", "hello")
+	if st.Sent {
+		t.Fatalf("expected failure status, got sent=true")
+	}
+	if !strings.Contains(st.Error, "code 131047") || !strings.Contains(st.Error, "More than 24 hours have passed") {
+		t.Errorf("expected Meta error code and details, got %q", st.Error)
+	}
+}

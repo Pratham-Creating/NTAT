@@ -1,15 +1,19 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import { resolveMediaUrl } from '../utils/media';
 
 export default function ProductCard({ product }) {
   const showNew = product.condition_availability === 'new' || product.condition_availability === 'both';
   const showOld = product.condition_availability === 'old' || product.condition_availability === 'both';
+  const hasNewPrice = showNew && Number(product.price_new) > 0;
+  const hasOldPrice = showOld && Number(product.price_old) > 0;
+  const hasAnyPrice = hasNewPrice || hasOldPrice;
 
   return (
     <Link to={`/products/${product.slug || product.id}`} className="precision-card product-card">
       <div className="product-thumb">
         <img
-          src={product.image_url || '/images/taps-hero.jpg'}
+          src={resolveMediaUrl(product.image_url, '/images/taps-hero.jpg')}
           alt={product.name}
           loading="lazy"
         />
@@ -42,34 +46,44 @@ export default function ProductCard({ product }) {
 
         <h3 className="product-title">{product.name}</h3>
 
-        <p style={{ fontSize: '0.84rem', color: 'var(--ink-muted)', margin: 0 }}>
-          {product.short_description}
-        </p>
+        {product.short_description && (
+          <p style={{ fontSize: '0.84rem', color: 'var(--ink-muted)', margin: 0 }}>
+            {product.short_description}
+          </p>
+        )}
 
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 4 }}>
-          {showNew && <span className="pill pill-new">New Available</span>}
-          {showOld && <span className="pill pill-old">Old / Surplus</span>}
+          {showNew && <span className="pill pill-new">New Piece</span>}
+          {showOld && <span className="pill pill-old">Old Piece</span>}
         </div>
 
         <div className="product-price-row">
           <div>
-            {showNew && product.price_new > 0 && (
-              <div style={{ fontSize: '0.92rem', fontWeight: 600 }}>
-                ₹{Number(product.price_new).toLocaleString('en-IN')}
-                <span className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--ink-muted)', marginLeft: 4 }}>
-                  NEW
-                </span>
-              </div>
-            )}
-            {showOld && product.price_old > 0 && (
-              <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
-                Old from ₹{Number(product.price_old).toLocaleString('en-IN')}
+            {hasAnyPrice ? (
+              <>
+                {hasNewPrice && (
+                  <div style={{ fontSize: '0.92rem', fontWeight: 600 }}>
+                    ₹{Number(product.price_new).toLocaleString('en-IN')}
+                    <span className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--ink-muted)', marginLeft: 4 }}>
+                      NEW PIECE
+                    </span>
+                  </div>
+                )}
+                {hasOldPrice && (
+                  <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
+                    Old Piece ₹{Number(product.price_old).toLocaleString('en-IN')}
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="font-mono" style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
+                Enquire for pricing details
               </div>
             )}
           </div>
 
           <span className="btn btn-outline btn-sm">
-            Inspect <ArrowUpRight size={14} />
+            {hasAnyPrice ? 'Inspect' : 'Enquire'} <ArrowUpRight size={14} />
           </span>
         </div>
       </div>

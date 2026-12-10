@@ -17,6 +17,7 @@ import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useSettings } from '../context/SettingsContext';
 import { processProductStudioImage } from '../utils/studioImageProcessor';
+import { resolveMediaUrl } from '../utils/media';
 
 const EMPTY_PRODUCT = {
   id: null,
@@ -28,8 +29,8 @@ const EMPTY_PRODUCT = {
   short_description: '',
   description: '',
   image_url: '/images/taps-hero.jpg',
-  price_new: 0,
-  price_old: 0,
+  price_new: '',
+  price_old: '',
   condition_availability: 'both',
   is_featured: false,
   is_active: true,
@@ -59,6 +60,7 @@ export default function AdminDashboardPage() {
   const [uploadStatus, setUploadStatus] = useState('');
   const [autoStudioBg, setAutoStudioBg] = useState(true);
   const [uploadingLocIdx, setUploadingLocIdx] = useState(null);
+  const [uploadingAboutImg, setUploadingAboutImg] = useState(false);
 
   // Category / Subcategory Forms
   const [catForm, setCatForm] = useState({ id: null, name: '', description: '', tool_type: 'tap', sort_order: 0 });
@@ -68,6 +70,7 @@ export default function AdminDashboardPage() {
   const [brandingForm, setBrandingForm] = useState({});
   const [locationsForm, setLocationsForm] = useState([]);
   const [contactForm, setContactForm] = useState({});
+  const [aboutForm, setAboutForm] = useState({ highlights: [], pillars: [] });
   const [waForm, setWaForm] = useState({
     provider: '',
     default_country_code: '91',
@@ -138,6 +141,34 @@ export default function AdminDashboardPage() {
     setBrandingForm(settings.branding || {});
     setLocationsForm(Array.isArray(settings.shop_locations) ? settings.shop_locations : []);
     setContactForm(settings.contact_info || {});
+    const about = settings.about_content || {};
+    setAboutForm({
+      eyebrow: about.eyebrow || 'Our Industrial Heritage',
+      summary: about.summary || '',
+      mission: about.mission || '',
+      image_url: about.image_url || '/images/endmills-studio.jpg',
+      gst_card_title: about.gst_card_title || 'GST Registered B2B Industrial Supplier',
+      highlights: Array.isArray(about.highlights) ? about.highlights : [],
+      pillars: Array.isArray(about.pillars) && about.pillars.length
+        ? about.pillars
+        : [
+            {
+              title: 'Verified Tolerances',
+              description:
+                'Every tap pitch, drill runout, and carbide insert edge is inspected before reaching our counter bins.',
+            },
+            {
+              title: 'New & Old Condition Options',
+              description:
+                'Choose factory-fresh OEM tools for critical CNC runs or inspected surplus/old tools to cut job-shop tooling cost.',
+            },
+            {
+              title: 'Local Counter Trust',
+              description:
+                'Known across workshops as Kale Taps — personal technical guidance, urgent breakdown sourcing, and transparent quotes.',
+            },
+          ],
+    });
   }, [settings]);
 
   // Product Handlers
@@ -183,8 +214,8 @@ export default function AdminDashboardPage() {
       short_description: p.short_description,
       description: p.description,
       image_url: p.image_url,
-      price_new: p.price_new,
-      price_old: p.price_old,
+      price_new: Number(p.price_new) > 0 ? p.price_new : '',
+      price_old: Number(p.price_old) > 0 ? p.price_old : '',
       condition_availability: p.condition_availability,
       is_featured: p.is_featured,
       is_active: p.is_active,
@@ -406,19 +437,41 @@ export default function AdminDashboardPage() {
     }
   }
 
+  async function handleAboutImageUpload(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingAboutImg(true);
+    try {
+      const res = await api.uploadImage(file);
+      setAboutForm((prev) => ({ ...prev, image_url: res.url }));
+      flash('About Us image uploaded — click "Save All Website Settings" to publish');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setUploadingAboutImg(false);
+      e.target.value = '';
+    }
+  }
+
   async function saveAllSettings(e) {
     e.preventDefault();
     try {
+      const cleanedAbout = {
+        ...aboutForm,
+        highlights: (aboutForm.highlights || []).map((h) => h.trim()).filter(Boolean),
+        pillars: (aboutForm.pillars || []).filter((p) => p.title?.trim() || p.description?.trim()),
+      };
       await Promise.all([
         api.updateSetting('branding', brandingForm),
         api.updateSetting('shop_locations', locationsForm),
         api.updateSetting('contact_info', contactForm),
+        api.updateSetting('about_content', cleanedAbout),
       ]);
       await refreshSettings();
       if (contactForm.whatsapp) {
         setWaForm((prev) => ({ ...prev, admin_whatsapp: contactForm.whatsapp }));
       }
-      flash('Website settings & shop locations updated');
+      flash('Website settings, About Us & shop locations updated');
     } catch (err) {
       setError(err.message);
     }
@@ -633,30 +686,34 @@ export default function AdminDashboardPage() {
                   value={prodForm.condition_availability}
                   onChange={(e) => setProdForm({ ...prodForm, condition_availability: e.target.value })}
                 >
-                  <option value="both">Both (New &amp; Old)</option>
-                  <option value="new">New Only</option>
-                  <option value="old">Old / Surplus Only</option>
+                  <option value="both">Both (New Piece &amp; Old Piece)</option>
+                  <option value="new">New Piece Only</option>
+                  <option value="old">Old Piece Only</option>
                 </select>
               </div>
             </div>
 
             <div className="grid-3">
               <div className="field">
-                <label>Indicative Price — New (₹)</label>
+                <label>Price — New Piece (₹) (Optional)</label>
                 <input
                   className="input"
                   type="number"
+                  min="0"
                   step="0.01"
+                  placeholder="Leave blank for quote on enquiry"
                   value={prodForm.price_new}
                   onChange={(e) => setProdForm({ ...prodForm, price_new: e.target.value })}
                 />
               </div>
               <div className="field">
-                <label>Indicative Price — Old (₹)</label>
+                <label>Price — Old Piece (₹) (Optional)</label>
                 <input
                   className="input"
                   type="number"
+                  min="0"
                   step="0.01"
+                  placeholder="Leave blank for quote on enquiry"
                   value={prodForm.price_old}
                   onChange={(e) => setProdForm({ ...prodForm, price_old: e.target.value })}
                 />
@@ -716,7 +773,7 @@ export default function AdminDashboardPage() {
                     }}
                   >
                     <img
-                      src={prodForm.image_url}
+                      src={resolveMediaUrl(prodForm.image_url, '/images/taps-hero.jpg')}
                       alt="Product preview"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
@@ -853,7 +910,9 @@ export default function AdminDashboardPage() {
                       {p.subcategory_name ? ` / ${p.subcategory_name}` : ''}
                     </td>
                     <td className="font-mono">
-                      ₹{p.price_new} / ₹{p.price_old}
+                      {Number(p.price_new) > 0 || Number(p.price_old) > 0
+                        ? `${Number(p.price_new) > 0 ? `₹${p.price_new}` : '—'} / ${Number(p.price_old) > 0 ? `₹${p.price_old}` : '—'}`
+                        : 'Enquire for price'}
                     </td>
                     <td className="font-mono">{p.condition_availability}</td>
                     <td>
@@ -1297,7 +1356,7 @@ export default function AdminDashboardPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
         <form onSubmit={saveAllSettings} className="precision-card" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 22 }}>
           <div>
-            <h3>Branding &amp; Hero Content</h3>
+            <h3>Branding, GST &amp; Hero Content</h3>
             <div className="grid-2" style={{ marginTop: 12 }}>
               <div className="field">
                 <label>Business Name</label>
@@ -1315,6 +1374,32 @@ export default function AdminDashboardPage() {
                   onChange={(e) => setBrandingForm({ ...brandingForm, popular_name: e.target.value })}
                 />
               </div>
+              <div className="field">
+                <label>GST Number (GSTIN)</label>
+                <input
+                  className="input font-mono"
+                  placeholder="27AABCN0000K1Z5"
+                  value={brandingForm.gst_number || ''}
+                  onChange={(e) => setBrandingForm({ ...brandingForm, gst_number: e.target.value })}
+                />
+              </div>
+              <div className="field">
+                <label>Established Year</label>
+                <input
+                  className="input font-mono"
+                  placeholder="1998"
+                  value={brandingForm.established_year || ''}
+                  onChange={(e) => setBrandingForm({ ...brandingForm, established_year: e.target.value })}
+                />
+              </div>
+            </div>
+            <div className="field" style={{ marginTop: 12 }}>
+              <label>Website Tagline (Footer)</label>
+              <input
+                className="input"
+                value={brandingForm.tagline || ''}
+                onChange={(e) => setBrandingForm({ ...brandingForm, tagline: e.target.value })}
+              />
             </div>
             <div className="field" style={{ marginTop: 12 }}>
               <label>Hero Headline</label>
@@ -1364,12 +1449,197 @@ export default function AdminDashboardPage() {
                 />
               </div>
               <div className="field">
+                <label>Counter Hours (Top Utility Bar)</label>
+                <input
+                  className="input"
+                  placeholder="Mon – Sat · 9:30 AM – 7:30 PM"
+                  value={contactForm.counter_hours || ''}
+                  onChange={(e) => setContactForm({ ...contactForm, counter_hours: e.target.value })}
+                />
+              </div>
+              <div className="field" style={{ gridColumn: '1 / -1' }}>
                 <label>Response SLA</label>
                 <input
                   className="input"
                   value={contactForm.response_sla || ''}
                   onChange={(e) => setContactForm({ ...contactForm, response_sla: e.target.value })}
                 />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3>About Us Page Content</h3>
+            <div className="grid-2" style={{ marginTop: 12 }}>
+              <div className="field">
+                <label>Eyebrow Label</label>
+                <input
+                  className="input"
+                  value={aboutForm.eyebrow || ''}
+                  onChange={(e) => setAboutForm({ ...aboutForm, eyebrow: e.target.value })}
+                />
+              </div>
+              <div className="field">
+                <label>GST Registration Banner Title</label>
+                <input
+                  className="input"
+                  value={aboutForm.gst_card_title || ''}
+                  onChange={(e) => setAboutForm({ ...aboutForm, gst_card_title: e.target.value })}
+                />
+              </div>
+            </div>
+            <div className="field" style={{ marginTop: 12 }}>
+              <label>About Summary (Opening Paragraph)</label>
+              <textarea
+                className="textarea"
+                rows={3}
+                value={aboutForm.summary || ''}
+                onChange={(e) => setAboutForm({ ...aboutForm, summary: e.target.value })}
+              />
+            </div>
+            <div className="field" style={{ marginTop: 12 }}>
+              <label>Mission &amp; Quality Statement (Second Paragraph)</label>
+              <textarea
+                className="textarea"
+                rows={3}
+                value={aboutForm.mission || ''}
+                onChange={(e) => setAboutForm({ ...aboutForm, mission: e.target.value })}
+              />
+            </div>
+
+            {/* About Us Showcase Photo */}
+            <div
+              style={{
+                marginTop: 12,
+                padding: 12,
+                border: '1px solid var(--border)',
+                borderRadius: 6,
+                display: 'flex',
+                gap: 14,
+                alignItems: 'center',
+                flexWrap: 'wrap',
+              }}
+            >
+              <div
+                style={{
+                  width: 112,
+                  height: 74,
+                  borderRadius: 4,
+                  overflow: 'hidden',
+                  border: '1px solid var(--border)',
+                  background: '#0d1015',
+                  flexShrink: 0,
+                }}
+              >
+                <img
+                  src={resolveMediaUrl(aboutForm.image_url, '/images/endmills-studio.jpg')}
+                  alt="About Us preview"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </div>
+              <div className="field" style={{ flex: 1, minWidth: 220 }}>
+                <label>About Us Photo URL or Upload</label>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <input
+                    className="input"
+                    style={{ flex: 1, minWidth: 160 }}
+                    value={aboutForm.image_url || ''}
+                    onChange={(e) => setAboutForm({ ...aboutForm, image_url: e.target.value })}
+                  />
+                  <label className="btn btn-outline btn-sm" style={{ cursor: 'pointer', flexShrink: 0 }}>
+                    <Upload size={14} />
+                    <span>{uploadingAboutImg ? 'Uploading...' : 'Upload Photo'}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      hidden
+                      disabled={uploadingAboutImg}
+                      onChange={handleAboutImageUpload}
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            {/* About Highlights Bullet Points */}
+            <div style={{ marginTop: 14 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                <label style={{ fontWeight: 600, fontSize: '0.85rem' }}>Key Highlights (Bullet List)</label>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() =>
+                    setAboutForm((prev) => ({ ...prev, highlights: [...(prev.highlights || []), ''] }))
+                  }
+                >
+                  <Plus size={14} /> Add Highlight
+                </button>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {(aboutForm.highlights || []).map((item, idx) => (
+                  <div key={idx} style={{ display: 'flex', gap: 8 }}>
+                    <input
+                      className="input"
+                      style={{ flex: 1 }}
+                      value={item}
+                      onChange={(e) => {
+                        const next = [...(aboutForm.highlights || [])];
+                        next[idx] = e.target.value;
+                        setAboutForm({ ...aboutForm, highlights: next });
+                      }}
+                    />
+                    <button
+                      type="button"
+                      className="btn btn-danger btn-sm"
+                      onClick={() =>
+                        setAboutForm((prev) => ({
+                          ...prev,
+                          highlights: prev.highlights.filter((_, i) => i !== idx),
+                        }))
+                      }
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* About Value Pillars */}
+            <div style={{ marginTop: 14 }}>
+              <label style={{ fontWeight: 600, fontSize: '0.85rem', display: 'block', marginBottom: 8 }}>
+                About Feature Cards
+              </label>
+              <div className="grid-3">
+                {(aboutForm.pillars || []).map((pillar, idx) => (
+                  <div key={idx} style={{ border: '1px solid var(--border)', borderRadius: 6, padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div className="field">
+                      <label>Card {idx + 1} Title</label>
+                      <input
+                        className="input"
+                        value={pillar.title || ''}
+                        onChange={(e) => {
+                          const next = [...(aboutForm.pillars || [])];
+                          next[idx] = { ...next[idx], title: e.target.value };
+                          setAboutForm({ ...aboutForm, pillars: next });
+                        }}
+                      />
+                    </div>
+                    <div className="field">
+                      <label>Card {idx + 1} Description</label>
+                      <textarea
+                        className="textarea"
+                        rows={3}
+                        value={pillar.description || ''}
+                        onChange={(e) => {
+                          const next = [...(aboutForm.pillars || [])];
+                          next[idx] = { ...next[idx], description: e.target.value };
+                          setAboutForm({ ...aboutForm, pillars: next });
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -1530,7 +1800,7 @@ export default function AdminDashboardPage() {
                       }}
                     >
                       <img
-                        src={loc.image_url || '/images/shop-flagship.png'}
+                        src={resolveMediaUrl(loc.image_url, '/images/shop-flagship.png')}
                         alt={loc.name || `Shop ${idx + 1}`}
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       />

@@ -5,6 +5,7 @@ import { api } from '../api/client';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import WhatsAppStatusNotice from '../components/WhatsAppStatusNotice';
+import { resolveMediaUrl } from '../utils/media';
 
 export default function CartPage() {
   const { items, cartLoading, updateQuantity, updateCondition, removeItem, clearCart, showToast } = useCart();
@@ -213,7 +214,7 @@ export default function CartPage() {
                   style={{ padding: 16, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}
                 >
                   <img
-                    src={it.image_url || '/images/taps-hero.jpg'}
+                    src={resolveMediaUrl(it.image_url, '/images/taps-hero.jpg')}
                     alt={it.name}
                     className="studio-grid-bg"
                     style={{
@@ -242,10 +243,10 @@ export default function CartPage() {
                         }
                       >
                         <option value="new" disabled={!allowNew}>
-                          Condition: New
+                          Condition: New Piece
                         </option>
                         <option value="old" disabled={!allowOld}>
-                          Condition: Old / Surplus
+                          Condition: Old Piece
                         </option>
                       </select>
 

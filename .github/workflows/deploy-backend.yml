@@ -1,0 +1,40 @@
+name: Deploy Backend to Google Cloud Run
+
+on:
+  push:
+    branches: [main, V3]
+    paths:
+      - "backend/**"
+      - ".github/workflows/deploy-backend.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Deploy Go API to Cloud Run
+        run: |
+          gcloud run deploy ntat-api \
+            --source ./backend \
+            --project project-b20884f4-bc9f-4d2d-a5f \
+            --region asia-south1 \
+            --platform managed \
+            --allow-unauthenticated \
+            --port 8080 \
+            --cpu 1 \
+            --memory 512Mi \
+            --min-instances 0 \
+            --max-instances 5 \
+            --timeout 60 \
+            --quiet

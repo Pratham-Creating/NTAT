@@ -154,8 +154,8 @@ export default function ProductsPage() {
           onChange={(e) => updateParam('condition', e.target.value)}
         >
           <option value="">Condition: Any</option>
-          <option value="new">New Condition</option>
-          <option value="old">Old / Surplus</option>
+          <option value="new">New Piece</option>
+          <option value="old">Old Piece</option>
         </select>
 
         {(selectedCat || selectedSub || selectedCond || searchQuery) && (

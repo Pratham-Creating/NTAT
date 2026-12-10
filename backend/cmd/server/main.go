@@ -14,15 +14,42 @@ import (
 	"github.com/ntat/kale-taps-backend/internal/db"
 	"github.com/ntat/kale-taps-backend/internal/handlers"
 	"github.com/ntat/kale-taps-backend/internal/middleware"
+	"github.com/ntat/kale-taps-backend/internal/storage"
 )
+
+const devDefaultJWTSecret = "ntat-kale-taps-dev-jwt-secret-change-in-production"
 
 func main() {
 	cfg := config.Load()
 
+	if cfg.JWTSecret == devDefaultJWTSecret {
+		log.Println("WARNING: Using default JWT_SECRET. Set a strong random JWT_SECRET environment variable in production.")
+	}
+
+	r2Client, err := storage.NewR2Client(storage.R2Config{
+		AccountID:       cfg.R2AccountID,
+		AccessKeyID:     cfg.R2AccessKeyID,
+		SecretAccessKey: cfg.R2SecretAccessKey,
+		BucketName:      cfg.R2BucketName,
+		PublicURL:       cfg.R2PublicURL,
+		Endpoint:        cfg.R2Endpoint,
+		KeyPrefix:       cfg.R2KeyPrefix,
+		GatewayURL:      cfg.R2GatewayURL,
+		GatewayToken:    cfg.R2GatewayToken,
+	})
+	if err != nil {
+		log.Fatalf("Cloudflare R2 config error: %v", err)
+	}
+
+	storageMode := "local"
+	if r2Client != nil {
+		storageMode = "r2"
+	}
+
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	pool, err := db.Connect(ctx, cfg.DatabaseURL)
+	pool, err := db.Connect(ctx, cfg.DatabaseURL, cfg.DBSimpleProtocol)
 	if err != nil {
 		log.Fatalf("PostgreSQL connection error: %v", err)
 	}
@@ -36,8 +63,10 @@ func main() {
 		log.Fatalf("Database seed error: %v", err)
 	}
 
-	if err := os.MkdirAll(cfg.UploadDir, 0755); err != nil {
-		log.Fatalf("Upload dir error: %v", err)
+	if r2Client == nil {
+		if err := os.MkdirAll(cfg.UploadDir, 0755); err != nil {
+			log.Fatalf("Upload dir error: %v", err)
+		}
 	}
 
 	authH := &handlers.AuthHandler{Pool: pool, JWTSecret: cfg.JWTSecret}
@@ -47,14 +76,36 @@ func main() {
 	cartH := &handlers.CartHandler{Pool: pool}
 	userH := &handlers.UserHandler{Pool: pool}
 	setH := &handlers.SettingsHandler{Pool: pool, Config: cfg}
-	upH := &handlers.UploadHandler{UploadDir: cfg.UploadDir}
+	upH := &handlers.UploadHandler{UploadDir: cfg.UploadDir, R2: r2Client}
 
 	mux := http.NewServeMux()
 
 	// Health
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]string{"status": "ok", "service": "neena-tools-api"})
+		_ = json.NewEncoder(w).Encode(map[string]string{
+			"status":  "ok",
+			"service": "neena-tools-api",
+			"storage": storageMode,
+		})
+	})
+	mux.HandleFunc("GET /api/health/ready", func(w http.ResponseWriter, r *http.Request) {
+		pingCtx, cancel := context.WithTimeout(r.Context(), 3*time.Second)
+		defer cancel()
+		w.Header().Set("Content-Type", "application/json")
+		if err := pool.Ping(pingCtx); err != nil {
+			w.WriteHeader(http.StatusServiceUnavailable)
+			_ = json.NewEncoder(w).Encode(map[string]string{
+				"status":   "degraded",
+				"database": "unreachable",
+			})
+			return
+		}
+		_ = json.NewEncoder(w).Encode(map[string]string{
+			"status":   "ready",
+			"database": "ok",
+			"storage":  storageMode,
+		})
 	})
 
 	// Public & Optional-Auth routes
@@ -122,14 +173,14 @@ func main() {
 	}
 
 	go func() {
-		log.Printf("Neena Tools & Traders (Kale Taps) Go API listening on :%s", cfg.Port)
+		log.Printf("Neena Tools & Traders (Kale Taps) Go API listening on :%s (storage=%s)", cfg.Port, storageMode)
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			log.Fatalf("Server failed: %v", err)
 		}
 	}()
 
 	<-ctx.Done()
-	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
 	defer cancel()
 	_ = srv.Shutdown(shutdownCtx)
 }

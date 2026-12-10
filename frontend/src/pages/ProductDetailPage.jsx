@@ -13,6 +13,7 @@ import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import EnquiryModal from '../components/EnquiryModal';
+import { resolveMediaUrl } from '../utils/media';
 
 export default function ProductDetailPage() {
   const { idOrSlug } = useParams();
@@ -43,7 +44,7 @@ export default function ProductDetailPage() {
       .then((res) => {
         const p = res.product;
         setProduct(p);
-        setActiveImage(p.image_url || '/images/taps-hero.jpg');
+        setActiveImage(resolveMediaUrl(p.image_url, '/images/taps-hero.jpg'));
         if (p.condition_availability === 'old') {
           setCondition('old');
         } else {
@@ -165,7 +166,9 @@ export default function ProductDetailPage() {
   const allowOld = product.condition_availability === 'old' || product.condition_availability === 'both';
   const selectedPrice = condition === 'old' ? product.price_old : product.price_new;
 
-  const gallery = [product.image_url, ...(product.gallery_urls || [])].filter(Boolean);
+  const gallery = [product.image_url, ...(product.gallery_urls || [])]
+    .filter(Boolean)
+    .map((u) => resolveMediaUrl(u, '/images/taps-hero.jpg'));
   const specEntries = Object.entries(product.specs || {});
 
   return (
@@ -237,19 +240,6 @@ export default function ProductDetailPage() {
               ))}
             </div>
           )}
-
-          {/* ISO Material Compatibility Strip */}
-          <div className="precision-card" style={{ padding: 14, marginTop: 14 }}>
-            <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--ink-muted)', marginBottom: 8 }}>
-              RECOMMENDED ISO MATERIAL GROUPS
-            </div>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <span className="iso-chip"><span className="iso-dot iso-p" /> P Steel</span>
-              <span className="iso-chip"><span className="iso-dot iso-m" /> M Stainless</span>
-              <span className="iso-chip"><span className="iso-dot iso-k" /> K Cast Iron</span>
-              <span className="iso-chip"><span className="iso-dot iso-n" /> N Non-Ferrous</span>
-            </div>
-          </div>
         </div>
 
         {/* Right Specification & Enquiry Panel */}
@@ -264,9 +254,11 @@ export default function ProductDetailPage() {
             {product.name}
           </h1>
 
-          <p style={{ color: 'var(--ink-muted)', margin: 0 }}>{product.description || product.short_description}</p>
+          {(product.description || product.short_description) && (
+            <p style={{ color: 'var(--ink-muted)', margin: 0 }}>{product.description || product.short_description}</p>
+          )}
 
-          {/* Price Box */}
+          {/* Price / Enquiry Info Box */}
           <div
             className="precision-card"
             style={{
@@ -279,67 +271,79 @@ export default function ProductDetailPage() {
               gap: 12,
             }}
           >
-            <div>
-              <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--ink-muted)' }}>
-                INDICATIVE {condition.toUpperCase()} CONDITION PRICE
+            {Number(selectedPrice) > 0 ? (
+              <div>
+                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--ink-muted)' }}>
+                  INDICATIVE {condition === 'old' ? 'OLD PIECE' : 'NEW PIECE'} PRICE
+                </div>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', fontWeight: 400 }}>
+                  ₹{Number(selectedPrice).toLocaleString('en-IN')}
+                  <span style={{ fontSize: '0.82rem', fontWeight: 400, color: 'var(--ink-muted)', marginLeft: 8 }}>
+                    / unit (excl. GST)
+                  </span>
+                </div>
               </div>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', fontWeight: 400 }}>
-                {selectedPrice > 0 ? `₹${Number(selectedPrice).toLocaleString('en-IN')}` : 'Quote on Enquiry'}
-                <span style={{ fontSize: '0.82rem', fontWeight: 400, color: 'var(--ink-muted)', marginLeft: 8 }}>
-                  / unit (excl. GST)
-                </span>
+            ) : (
+              <div style={{ flex: 1, minWidth: 220 }}>
+                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--tin)' }}>
+                  PRICING ON ENQUIRY
+                </div>
+                <p style={{ margin: '6px 0 0', fontSize: '0.9rem', color: 'var(--ink-muted)' }}>
+                  Price is shared directly based on your required quantity and tool availability. Select an option and enquire to get the pricing details.
+                </p>
               </div>
-            </div>
+            )}
             <span className="pill pill-new">
               <CheckCircle2 size={13} /> Enquiry Only — No Online Checkout
             </span>
           </div>
 
-          {/* Condition Selector (New vs Old) */}
-          <div>
-            <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--ink-muted)', marginBottom: 8 }}>
-              SELECT TOOL CONDITION *
-            </div>
-            <div className="condition-toggle">
-              <button
-                type="button"
-                className={`condition-option ${condition === 'new' ? 'selected' : ''}`}
-                disabled={!allowNew}
-                onClick={() => setCondition('new')}
+          {/* Condition Selector (New Piece vs Old Piece) */}
+          {(allowNew || allowOld) && (
+            <div>
+              <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--ink-muted)', marginBottom: 8 }}>
+                SELECT PIECE OPTION *
+              </div>
+              <div
+                className="condition-toggle"
+                style={allowNew && allowOld ? undefined : { gridTemplateColumns: '1fr', maxWidth: 280 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <strong>New (Factory Fresh)</strong>
-                  {product.price_new > 0 && (
-                    <span className="font-mono" style={{ fontSize: '0.82rem' }}>
-                      ₹{Number(product.price_new).toLocaleString('en-IN')}
-                    </span>
-                  )}
-                </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginTop: 4 }}>
-                  {allowNew ? 'Unused OEM sealed stock' : 'Not stocked in New'}
-                </div>
-              </button>
+                {allowNew && (
+                  <button
+                    type="button"
+                    className={`condition-option ${condition === 'new' ? 'selected' : ''}`}
+                    onClick={() => setCondition('new')}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+                      <strong>New Piece</strong>
+                      {Number(product.price_new) > 0 && (
+                        <span className="font-mono" style={{ fontSize: '0.82rem' }}>
+                          ₹{Number(product.price_new).toLocaleString('en-IN')}
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                )}
 
-              <button
-                type="button"
-                className={`condition-option ${condition === 'old' ? 'selected' : ''}`}
-                disabled={!allowOld}
-                onClick={() => setCondition('old')}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <strong>Old (Surplus / Inspected)</strong>
-                  {product.price_old > 0 && (
-                    <span className="font-mono" style={{ fontSize: '0.82rem' }}>
-                      ₹{Number(product.price_old).toLocaleString('en-IN')}
-                    </span>
-                  )}
-                </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginTop: 4 }}>
-                  {allowOld ? 'Inspected cutting edges & pitch' : 'Not stocked in Old'}
-                </div>
-              </button>
+                {allowOld && (
+                  <button
+                    type="button"
+                    className={`condition-option ${condition === 'old' ? 'selected' : ''}`}
+                    onClick={() => setCondition('old')}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+                      <strong>Old Piece</strong>
+                      {Number(product.price_old) > 0 && (
+                        <span className="font-mono" style={{ fontSize: '0.82rem' }}>
+                          ₹{Number(product.price_old).toLocaleString('en-IN')}
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Quantity + Actions */}
           <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>

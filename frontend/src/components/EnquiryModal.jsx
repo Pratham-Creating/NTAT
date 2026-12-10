@@ -157,7 +157,7 @@ export default function EnquiryModal({
             >
               <div style={{ fontWeight: 600 }}>{product.name}</div>
               <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--ink-muted)', marginTop: 4 }}>
-                SKU: {product.sku} · Condition: {condition.toUpperCase()} · Qty: {quantity}
+                SKU: {product.sku} · Option: {condition === 'old' ? 'Old Piece' : 'New Piece'} · Qty: {quantity}
               </div>
               {(result.enquiry?.customer_name || user?.name) && (
                 <div style={{ marginTop: 8, color: 'var(--ink-muted)' }}>
@@ -196,7 +196,7 @@ export default function EnquiryModal({
               <div>
                 <div style={{ fontWeight: 600, fontSize: '0.92rem' }}>{product.name}</div>
                 <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
-                  SKU: {product.sku} · Condition: {condition.toUpperCase()} · Qty: {quantity}
+                  SKU: {product.sku} · Option: {condition === 'old' ? 'Old Piece' : 'New Piece'} · Qty: {quantity}
                 </div>
               </div>
               {unitPrice > 0 && (

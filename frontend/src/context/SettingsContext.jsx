@@ -42,19 +42,40 @@ const DEFAULT_SETTINGS = {
     email: 'enquiries@kaletaps.com',
     primary_phone: '+91 98220 00112',
     whatsapp: '+91 98220 00112',
+    counter_hours: 'Mon – Sat · 9:30 AM – 7:30 PM',
     response_sla: 'Quotes & stock confirmation within 2 business hours',
   },
   about_content: {
+    eyebrow: 'Our Industrial Heritage',
     summary:
       'Neena Tools & Traders — popularly known across the industrial belt as Kale Taps — has been a trusted source for high-precision metal cutting tools for over two decades.',
     mission:
       'Whether your floor needs brand-new factory-sealed HSS-E & solid carbide tooling or rigorously inspected old/surplus taps and drills for cost-efficient production, we deliver verified tolerances and fast local dispatch.',
+    image_url: '/images/endmills-studio.jpg',
     highlights: [
       'Ready stock of Metric, UNC, UNF, BSW, BSP & NPT threading taps',
       'Dual-condition supply: Brand New & Inspected Old/Surplus tooling',
       'Bulk workshop quotes and single-piece urgent breakdown supply',
       'DIN, ISO & IS standard dimensional verification before dispatch',
     ],
+    pillars: [
+      {
+        title: 'Verified Tolerances',
+        description:
+          'Every tap pitch, drill runout, and carbide insert edge is inspected before reaching our counter bins.',
+      },
+      {
+        title: 'New & Old Condition Options',
+        description:
+          'Choose factory-fresh OEM tools for critical CNC runs or inspected surplus/old tools to cut job-shop tooling cost.',
+      },
+      {
+        title: 'Local Counter Trust',
+        description:
+          'Known across workshops as Kale Taps — personal technical guidance, urgent breakdown sourcing, and transparent quotes.',
+      },
+    ],
+    gst_card_title: 'GST Registered B2B Industrial Supplier',
   },
 };
 

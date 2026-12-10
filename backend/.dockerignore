@@ -1,0 +1,7 @@
+server
+uploads/
+.env
+.env.*
+*.log
+.git/
+tmp/

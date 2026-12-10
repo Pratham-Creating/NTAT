@@ -3,6 +3,25 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { Award, CheckCircle2, Gauge, ShieldCheck, Wrench } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
+import { resolveMediaUrl } from '../utils/media';
+
+const DEFAULT_PILLARS = [
+  {
+    title: 'Verified Tolerances',
+    description:
+      'Every tap pitch, drill runout, and carbide insert edge is inspected before reaching our counter bins.',
+  },
+  {
+    title: 'New & Old Condition Options',
+    description:
+      'Choose factory-fresh OEM tools for critical CNC runs or inspected surplus/old tools to cut job-shop tooling cost.',
+  },
+  {
+    title: 'Local Counter Trust',
+    description:
+      'Known across workshops as Kale Taps — personal technical guidance, urgent breakdown sourcing, and transparent quotes.',
+  },
+];
 
 export default function AboutPage() {
   const { settings } = useSettings();
@@ -12,6 +31,9 @@ export default function AboutPage() {
   const branding = settings.branding || {};
   const about = settings.about_content || {};
   const highlights = Array.isArray(about.highlights) ? about.highlights : [];
+  const pillars =
+    Array.isArray(about.pillars) && about.pillars.length > 0 ? about.pillars : DEFAULT_PILLARS;
+  const pillarIcons = [Gauge, Wrench, Award];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -37,7 +59,7 @@ export default function AboutPage() {
     <div ref={pageRef} className="container section">
       <div className="grid-2" style={{ gap: 36, alignItems: 'center' }}>
         <div className="about-anim">
-          <span className="eyebrow">Our Industrial Heritage</span>
+          <span className="eyebrow">{about.eyebrow || 'Our Industrial Heritage'}</span>
           <h1 className="section-title" style={{ marginTop: 10, marginBottom: 16 }}>
             {branding.business_name || 'Neena Tools & Traders'}{' '}
             <span style={{ color: 'var(--tin)' }}>({branding.popular_name || 'Kale Taps'})</span>
@@ -69,38 +91,28 @@ export default function AboutPage() {
         <div className="photo-stage about-anim" style={{ height: 390 }}>
           <img
             ref={photoRef}
-            src="/images/endmills-studio.jpg"
-            alt="Solid carbide milling cutters at Neena Tools & Traders"
+            src={resolveMediaUrl(about.image_url, '/images/endmills-studio.jpg')}
+            alt={`${branding.business_name || 'Neena Tools & Traders'} workshop & cutting tools`}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
           <span className="pill pill-dark" style={{ position: 'absolute', bottom: 14, left: 14 }}>
-            NEENA TOOLS &amp; TRADERS // EST. {branding.established_year || '1998'}
+            {(branding.business_name || 'Neena Tools & Traders').toUpperCase()} // EST.{' '}
+            {branding.established_year || '1998'}
           </span>
         </div>
       </div>
 
       <div className="grid-3" style={{ marginTop: 52 }}>
-        <div className="precision-card about-anim" style={{ padding: 24 }}>
-          <Gauge size={24} style={{ color: 'var(--tin)', marginBottom: 12 }} />
-          <h3>Verified Tolerances</h3>
-          <p style={{ color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
-            Every tap pitch, drill runout, and carbide insert edge is inspected before reaching our counter bins.
-          </p>
-        </div>
-        <div className="precision-card about-anim" style={{ padding: 24 }}>
-          <Wrench size={24} style={{ color: 'var(--tin)', marginBottom: 12 }} />
-          <h3>New &amp; Old Condition Options</h3>
-          <p style={{ color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
-            Choose factory-fresh OEM tools for critical CNC runs or inspected surplus/old tools to cut job-shop tooling cost.
-          </p>
-        </div>
-        <div className="precision-card about-anim" style={{ padding: 24 }}>
-          <Award size={24} style={{ color: 'var(--tin)', marginBottom: 12 }} />
-          <h3>Local Counter Trust</h3>
-          <p style={{ color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
-            Known across workshops as Kale Taps — personal technical guidance, urgent breakdown sourcing, and transparent quotes.
-          </p>
-        </div>
+        {pillars.map((pillar, idx) => {
+          const IconComp = pillarIcons[idx % pillarIcons.length];
+          return (
+            <div key={idx} className="precision-card about-anim" style={{ padding: 24 }}>
+              <IconComp size={24} style={{ color: 'var(--tin)', marginBottom: 12 }} />
+              <h3>{pillar.title}</h3>
+              <p style={{ color: 'var(--ink-muted)', fontSize: '0.9rem' }}>{pillar.description}</p>
+            </div>
+          );
+        })}
       </div>
 
       <div
@@ -119,7 +131,9 @@ export default function AboutPage() {
         <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
           <ShieldCheck size={28} style={{ color: 'var(--tin)' }} />
           <div>
-            <div style={{ fontWeight: 700 }}>GST Registered B2B Industrial Supplier</div>
+            <div style={{ fontWeight: 700 }}>
+              {about.gst_card_title || 'GST Registered B2B Industrial Supplier'}
+            </div>
             <div className="font-mono" style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
               GSTIN: {branding.gst_number || '27AABCN0000K1Z5'} · Est. {branding.established_year || '1998'}
             </div>

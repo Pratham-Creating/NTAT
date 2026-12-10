@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, ArrowRight, Clock, ExternalLink, MapPin, Phone } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
 import { jumpToLandingPhase } from '../hooks/useLandingSmoothScroll';
+import { resolveMediaUrl } from '../utils/media';
 import '../styles/landing-sections.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -248,7 +249,7 @@ export default function ShopLocationsSection() {
 
   if (!activeLoc) return null;
 
-  const shopImage = activeLoc.image_url || FALLBACK_SHOP_IMAGE;
+  const shopImage = resolveMediaUrl(activeLoc.image_url, FALLBACK_SHOP_IMAGE);
 
   return (
     <section
